@@ -16,7 +16,7 @@
     "faqAnswers": {
       "location": "Nuestra dirección es {{address}}.",
       "contact": "Puede contactarnos por teléfono en el {{phone}} o por correo electrónico en {{email}}.",
-      "hours": "El horario de atención no está publicado en el sitio web. Para confirmarlo, contacte con el equipo por teléfono en el {{phone}} o por correo electrónico en {{email}}.",
+      "hours": "Nuestro horario de atención es: {{hours}}",
       "solutions": "Ofrecemos software de gestión empresarial, pagos automatizados, robótica de servicio, gestión de asistencia, ciberseguridad e infraestructura informática para empresas.",
       "quote": "Para solicitar un presupuesto o una demostración, contáctenos desde la página de Contacto o envíe una solicitud aquí en el asistente. Habitualmente respondemos en menos de 24 horas.",
       "support": "Ofrecemos asistencia técnica remota y presencial. Para acceder a la herramienta de soporte remoto, seleccione «Soporte Remoto» en el menú del sitio web. Si aún no es cliente, contacte con nosotros primero.",
@@ -99,6 +99,8 @@
     "address": "Rua José Silva Júnior, lote 41 A/B, loja 2 2530-184 Nadrupe - Lourinhã",
     "phone": "+351 261 416 670",
     "email": "geral@inforantunes.com",
+    "hoursLabel": "Horario",
+    "hours": "De lunes a viernes: 09:00–13:00 y 15:00–19:00. Sábado y domingo: cerrado.",
     "privacy": "Privacidad",
     "terms": "Términos",
     "cookies": "Cookies",

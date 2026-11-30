@@ -257,6 +257,7 @@ export default function SiteAssistant() {
         address: t("footer.address"),
         phone: t("footer.phone"),
         email: t("footer.email"),
+        hours: t("footer.hours"),
       })
 
       setMessages([

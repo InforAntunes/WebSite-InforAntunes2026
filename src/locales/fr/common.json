@@ -16,7 +16,7 @@
     "faqAnswers": {
       "location": "Notre adresse est {{address}}.",
       "contact": "Vous pouvez nous joindre par téléphone au {{phone}} ou par e-mail à {{email}}.",
-      "hours": "Les horaires d’ouverture ne sont pas indiqués sur le site. Pour les confirmer, contactez l’équipe par téléphone au {{phone}} ou par e-mail à {{email}}.",
+      "hours": "Nos horaires d’ouverture sont : {{hours}}",
       "solutions": "Nous proposons des logiciels de gestion, des paiements automatisés, de la robotique de service, la gestion des temps et présences, ainsi que des solutions de cybersécurité et d’infrastructure informatique pour les entreprises.",
       "quote": "Pour demander un devis ou une démonstration, contactez-nous via la page Contact ou envoyez une demande depuis cet assistant. Nous répondons généralement sous 24 heures.",
       "support": "Nous proposons une assistance technique à distance et sur site. Pour accéder à l’outil d’assistance à distance, sélectionnez « Assistance à Distance » dans le menu du site. Si vous n’êtes pas encore client, contactez-nous d’abord.",
@@ -99,6 +99,8 @@
     "address": "Rua José Silva Júnior, lote 41 A/B, loja 2 2530-184 Nadrupe - Lourinhã",
     "phone": "+351 261 416 670",
     "email": "geral@inforantunes.com",
+    "hoursLabel": "Horaires",
+    "hours": "Du lundi au vendredi : 09:00–13:00 et 15:00–19:00. Samedi et dimanche : fermé.",
     "privacy": "Confidentialité",
     "terms": "Conditions",
     "cookies": "Cookies",
