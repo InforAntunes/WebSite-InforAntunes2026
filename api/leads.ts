@@ -13,6 +13,7 @@ import {
 
 const sources = {
   contact: ["contact", "Contacto geral", "Website"],
+  assistant: ["assistant", "Pedido de contacto", "Assistente virtual"],
   software: ["contact", "Pedido de informação", "Software de gestão"],
   robotics: ["robotics", "Pedido de demonstração", "Robótica"],
   payments: ["payments", "Pedido de demonstração", "Pagamentos automáticos"],
@@ -48,6 +49,7 @@ const labels: Record<string, string> = {
   equipmentCount: "Equipamentos",
   employeeCount: "Colaboradores",
   phone: "Telefone",
+  solucao: "Solução de interesse",
 }
 const text = z.string().trim().max(250)
 const envelope = z.object({
@@ -68,8 +70,17 @@ const contact = z.strictObject({
   telefone: text.refine((value) => !value || isValidPhone(value)),
   mensagem: z.string().trim().min(1).max(5000),
 })
+const assistantContact = z.strictObject({
+  nome: text.min(1).max(100).regex(NAME_PATTERN),
+  empresa: text,
+  email: z.email().max(254).regex(EMAIL_PATTERN),
+  telefone: text.refine((value) => !value || isValidPhone(value)),
+  solucao: text.min(1).max(100),
+  consent: z.literal(true),
+})
 function parseValues(type: string, values: unknown) {
   if (type === "contact") return contact.safeParse(values)
+  if (type === "assistant") return assistantContact.safeParse(values)
   const shape: Record<string, z.ZodType> = { consent: z.literal(true) }
   for (const field of leadFormConfigs[(type as LeadFormType)].fields) {
     const base = field.type === "textarea" ? z.string().trim().max(5000) : text

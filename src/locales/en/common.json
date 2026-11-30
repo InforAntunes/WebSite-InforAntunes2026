@@ -7,8 +7,7 @@
     "welcome": "Hello! I am the Infor Antunes virtual assistant. How can I help?",
     "suggestions": [
       "What solutions do you offer?",
-      "How does Pudu robotics work?",
-      "I would like to request a demo"
+      "How does Pudu robotics work?"
     ],
     "inputLabel": "Your question",
     "placeholder": "Type your question...",
@@ -17,6 +16,38 @@
     "error": "I couldn't answer right now. Please try again or contact our team.",
     "newConversation": "New conversation",
     "contact": "Contact the team",
+    "requestContact": "Request a call",
+    "lead": {
+      "title": "Ask our team to contact you",
+      "description": "Enter your details. This request goes to Infor Antunes, not Gemini.",
+      "name": "Name",
+      "company": "Company (optional)",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "solution": "Solution of interest",
+      "solutions": {
+        "software": "Management software",
+        "payments": "Automated payments",
+        "robotics": "Pudu robotics",
+        "timeTracking": "Time and attendance",
+        "cybersecurityInfrastructure": "Cybersecurity and infrastructure",
+        "other": "Other solution"
+      },
+      "consentBefore": "I have read and accept the",
+      "privacyLink": "Privacy Policy",
+      "consentAfter": "and authorize the team to contact me about this request.",
+      "invalidName": "Enter a valid name.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidPhone": "Enter a valid phone number.",
+      "consentRequired": "You must accept the Privacy Policy.",
+      "captchaRequired": "Complete the anti-spam check to submit.",
+      "submit": "Send request",
+      "sending": "Sending request...",
+      "error": "We couldn't send your request. Please try again or contact our team.",
+      "successTitle": "Request sent",
+      "success": "Thank you. Our team will contact you soon.",
+      "back": "Back to conversation"
+    },
     "disclaimer": "Messages are processed by Google via Gemini. Don't send personal data; answers may be inaccurate.",
     "privacy": "Privacy"
   },

@@ -53,7 +53,7 @@ const requestSchema = z.strictObject({
 })
 
 const MAX_BODY_BYTES = 100_000
-const GEMINI_MODEL = "gemini-3.8-flash"
+const GEMINI_MODEL = "gemini-3.5-flash-lite"
 const knowledgeTopics: Array<{
   keywords: string[]
   describe: (catalog: LocaleCatalog) => string

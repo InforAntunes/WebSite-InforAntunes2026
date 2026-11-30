@@ -7,8 +7,7 @@
     "welcome": "¡Hola! Soy el asistente virtual de Infor Antunes. ¿Cómo puedo ayudarte?",
     "suggestions": [
       "¿Qué soluciones ofrecen?",
-      "¿Cómo funciona la robótica Pudu?",
-      "Quiero solicitar una demostración"
+      "¿Cómo funciona la robótica Pudu?"
     ],
     "inputLabel": "Tu pregunta",
     "placeholder": "Escribe tu pregunta...",
@@ -17,6 +16,38 @@
     "error": "No pude responder ahora. Inténtalo de nuevo o contacta con nuestro equipo.",
     "newConversation": "Nueva conversación",
     "contact": "Contactar con el equipo",
+    "requestContact": "Solicitar contacto",
+    "lead": {
+      "title": "Pida que nuestro equipo se ponga en contacto",
+      "description": "Introduzca sus datos. La solicitud se enviará a Infor Antunes, no a Gemini.",
+      "name": "Nombre",
+      "company": "Empresa (opcional)",
+      "email": "Correo electrónico",
+      "phone": "Teléfono (opcional)",
+      "solution": "Solución de interés",
+      "solutions": {
+        "software": "Software de gestión",
+        "payments": "Pagos automatizados",
+        "robotics": "Robótica Pudu",
+        "timeTracking": "Control de asistencia",
+        "cybersecurityInfrastructure": "Ciberseguridad e infraestructura",
+        "other": "Otra solución"
+      },
+      "consentBefore": "He leído y acepto la",
+      "privacyLink": "Política de privacidad",
+      "consentAfter": "y autorizo al equipo a contactarme sobre esta solicitud.",
+      "invalidName": "Introduzca un nombre válido.",
+      "invalidEmail": "Introduzca un correo electrónico válido.",
+      "invalidPhone": "Introduzca un teléfono válido.",
+      "consentRequired": "Debe aceptar la Política de privacidad.",
+      "captchaRequired": "Complete la verificación antispam para enviar.",
+      "submit": "Enviar solicitud",
+      "sending": "Enviando solicitud...",
+      "error": "No se pudo enviar la solicitud. Inténtelo de nuevo o contacte con nuestro equipo.",
+      "successTitle": "Solicitud enviada",
+      "success": "Gracias. Nuestro equipo se pondrá en contacto pronto.",
+      "back": "Volver a la conversación"
+    },
     "disclaimer": "Los mensajes enviados son procesados por Google mediante Gemini. No envíes datos personales; las respuestas pueden ser inexactas.",
     "privacy": "Privacidad"
   },
