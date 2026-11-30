@@ -7,6 +7,7 @@
     "cat01": "Catégorie 01",
     "cat02": "Catégorie 02",
     "cat03": "Catégorie 03",
+    "cat04": "Catégorie 04",
     "softwareDesc": "Solutions POS certifiées pour le commerce, la restauration, l’hôtellerie et l’industrie. Gestion intégrée, efficace et adaptée au marché portugais.",
     "paymentsDesc": "Automatisez la gestion des espèces en caisse. Moins d'erreurs, plus de contrôle et une meilleure efficacité opérationnelle.",
     "roboticsDesc": "Partenaires Pudu Robotics au Portugal. Robots de service pour les restaurants, hôtels et espaces commerciaux.",
@@ -19,8 +20,10 @@
   },
   "software": {
     "hero": {
-      "title": "Logiciels de Gestion",
-      "desc": "Solutions POS certifiées pour différents secteurs d’activité. Gestion intégrée, efficace et adaptée au marché portugais."
+      "title": "Logiciels de gestion pour tous les secteurs d’activité",
+      "desc": "Nous proposons un vaste portefeuille de solutions logicielles conçues pour répondre aux besoins spécifiques de différents secteurs d’activité.",
+      "desc2": "Du commerce à la restauration, de l’hôtellerie aux services, en passant par l’industrie et la gestion d’entreprise, nous vous aidons à trouver la solution technologique adaptée à votre activité.",
+      "desc3": "Quel que soit votre domaine, nous avons la solution qu’il vous faut."
     },
     "products": [
       {

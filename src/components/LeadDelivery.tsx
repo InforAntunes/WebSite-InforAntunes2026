@@ -4,7 +4,7 @@ export function SpamTrap() {
       Website
       <input tabIndex={-1} autoComplete="off" name="website" />
     </label>
-  )
+  );
 }
 
 export async function deliver(
@@ -13,7 +13,7 @@ export async function deliver(
   started: number,
   form: HTMLFormElement,
 ) {
-  const controls = new FormData(form)
+  const controls = new FormData(form);
   const response = await fetch("/api/leads", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -25,7 +25,7 @@ export async function deliver(
       website: controls.get("website") ?? "",
       token: controls.get("cf-turnstile-response") ?? undefined,
     }),
-  })
+  });
   if (!response.ok || (await response.json()).ok !== true)
-    throw new Error("Envio indisponível")
+    throw new Error("Envio indisponível");
 }

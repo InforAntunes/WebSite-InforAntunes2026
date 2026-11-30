@@ -8,6 +8,7 @@
     "cat01": "Categoria 01",
     "cat02": "Categoria 02",
     "cat03": "Categoria 03",
+    "cat04": "Categoria 04",
     "softwareDesc": "Soluções POS certificadas para comércio, restauração, hotelaria e indústria. Gestão integrada, eficiente e adaptada ao mercado português.",
     "paymentsDesc": "Automatize a gestão de dinheiro em caixa. Menos erros, mais controlo e maior eficiência operacional no processo de pagamento.",
     "roboticsDesc": "Parceiros Pudu Robotics em Portugal. Robôs de serviço para restauração, hotelaria e espaços comerciais que aumentam a eficiência e melhoram a experiência do cliente.",
@@ -19,8 +20,10 @@
   },
   "software": {
     "hero": {
-      "title": "Software de Gestão",
-      "desc": "Soluções POS certificadas para diferentes setores de atividade. Gestão integrada, eficiente e adaptada ao mercado português."
+      "title": "Software de Gestão para Todos os Setores de Atividade",
+      "desc": "Disponibilizamos um vasto portefólio de soluções de software, concebidas para responder às necessidades específicas de diferentes áreas de negócio.",
+      "desc2": "Do comércio à restauração, da hotelaria aos serviços, passando pela indústria e gestão empresarial, ajudamos a encontrar a solução tecnológica mais adequada a cada realidade.",
+      "desc3": "Independentemente do seu negócio, temos a solução certa para si."
     },
     "products": [
       {

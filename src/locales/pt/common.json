@@ -23,17 +23,16 @@
     "ciberseguranca": "CIBERSEGURANÇA",
     "cybersecurityInfrastructure": "Cibersegurança e Infraestrutura",
     "cybersecurityInfrastructureDesc": "Redes, segurança e continuidade do negócio"
-    
   },
-  "names":{
-      "xd": "XD",
-      "zonesoft": "ZoneSoft",
-      "winrest": "WinRest",
-      "cashlogy": "Cashlogy",
-      "sistema_ponto": "Relógio de Ponto",
-      "pudu": "Pudu Robotics",
-      "ciberseguranca": "Cibersegurança"
-    },
+  "names": {
+    "xd": "XD",
+    "zonesoft": "ZoneSoft",
+    "winrest": "WinRest",
+    "cashlogy": "Cashlogy",
+    "sistema_ponto": "Relógio de Ponto",
+    "pudu": "Pudu Robotics",
+    "ciberseguranca": "Cibersegurança"
+  },
   "footer": {
     "tagline": "Tecnologia, software e automação para empresas que querem crescer com confiança.",
     "company": "Empresa",

@@ -13,6 +13,7 @@ import {
 
 const sources = {
   contact: ["contact", "Contacto geral", "Website"],
+  software: ["contact", "Pedido de informação", "Software de gestão"],
   robotics: ["robotics", "Pedido de demonstração", "Robótica"],
   payments: ["payments", "Pedido de demonstração", "Pagamentos automáticos"],
   cashlogy: ["payments", "Pedido de demonstração", "Cashlogy"],

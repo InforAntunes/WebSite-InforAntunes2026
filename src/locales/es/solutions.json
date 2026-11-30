@@ -7,6 +7,7 @@
     "cat01": "Categoría 01",
     "cat02": "Categoría 02",
     "cat03": "Categoría 03",
+    "cat04": "Categoría 04",
     "softwareDesc": "Soluciones POS certificadas para comercio, restauración, hostelería e industria. Gestión integrada, eficiente y adaptada al mercado portugués.",
     "paymentsDesc": "Automatice la gestión de efectivo en caja. Menos errores, más control y mayor eficiencia operacional.",
     "roboticsDesc": "Socios de Pudu Robotics en Portugal. Robots de servicio para restaurantes, hoteles y espacios comerciales.",
@@ -19,8 +20,10 @@
   },
   "software": {
     "hero": {
-      "title": "Software de Gestión",
-      "desc": "Soluciones POS certificadas para diferentes sectores de actividad. Gestión integrada, eficiente y adaptada al mercado portugués."
+      "title": "Software de Gestión para Todos los Sectores de Actividad",
+      "desc": "Ofrecemos un amplio portafolio de soluciones de software, diseñadas para responder a las necesidades específicas de diferentes áreas de negocio.",
+      "desc2": "Del comercio a la restauración, la hostelería, los servicios, la industria y la gestión empresarial, le ayudamos a encontrar la solución tecnológica más adecuada para cada realidad.",
+      "desc3": "Sea cual sea su negocio, tenemos la solución adecuada para usted."
     },
     "products": [
       {

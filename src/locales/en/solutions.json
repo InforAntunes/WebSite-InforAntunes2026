@@ -7,6 +7,7 @@
     "cat01": "Category 01",
     "cat02": "Category 02",
     "cat03": "Category 03",
+    "cat04": "Category 04",
     "softwareDesc": "Certified POS solutions for retail, restaurants, hospitality and industry. Integrated, efficient management adapted to the Portuguese market.",
     "paymentsDesc": "Automate cash management at the till. Fewer errors, more control and greater operational efficiency in the payment process.",
     "roboticsDesc": "Pudu Robotics partners in Portugal. Service robots for restaurants, hotels and commercial spaces that boost efficiency and improve customer experience.",
@@ -19,8 +20,10 @@
   },
   "software": {
     "hero": {
-      "title": "Management Software",
-      "desc": "Certified POS solutions for different industry sectors. Integrated, efficient management adapted to the Portuguese market."
+      "title": "Management Software for Every Industry",
+      "desc": "We offer a wide portfolio of software solutions designed to meet the specific needs of different business sectors.",
+      "desc2": "From retail and restaurants to hotels, services, industry and business management, we help you find the right technology for your needs.",
+      "desc3": "Whatever your business, we have the right solution for you."
     },
     "products": [
       {

@@ -165,6 +165,7 @@
       "label": "Nombre approximatif de postes / équipements",
       "placeholder": "Facultatif"
     },
+    "talkToUs": "Contactez-nous",
     "submit": "Demander un devis",
     "successMessage": "Merci pour votre demande de devis. Notre équipe analysera vos besoins et vous contactera prochainement."
   },
@@ -190,7 +191,7 @@
     "description": "Décrivez les besoins de votre entreprise afin de préparer une évaluation.",
     "solutionLabel": "Cybersécurité et Infrastructure",
     "submit": "Demander une évaluation →",
-    "successMessage": "Démonstration terminée. La demande est prête pour une future intégration ; aucune donnée n’a été envoyée.",
+    "successMessage": "Merci pour votre demande. Notre équipe analysera vos besoins et vous contactera prochainement.",
     "equipmentCount": {
       "label": "Nombre d’utilisateurs/équipements",
       "options": [

@@ -1,31 +1,32 @@
-import { useEffect, useRef, useState } from "react"
-import { Link } from "react-router-dom"
-import { useTranslation } from "react-i18next"
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import SolutionLeadModal from "../components/SolutionLeadModal";
 
 function useInView(threshold = 0.15) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   useEffect(() => {
     const obs = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) setInView(true)
+        if (e.isIntersecting) setInView(true);
       },
       { threshold },
-    )
-    if (ref.current) obs.observe(ref.current)
-    return () => obs.disconnect()
-  }, [threshold])
-  return { ref, inView }
+    );
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [threshold]);
+  return { ref, inView };
 }
 
 function FadeIn({
   children,
   delay = 0,
 }: {
-  children: React.ReactNode
-  delay?: number
+  children: React.ReactNode;
+  delay?: number;
 }) {
-  const { ref, inView } = useInView()
+  const { ref, inView } = useInView();
   return (
     <div
       ref={ref}
@@ -33,16 +34,15 @@ function FadeIn({
         opacity: inView ? 1 : 0,
         transform: inView ? "translateY(0)" : "translateY(24px)",
         transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
-      }}
-    >
+      }}>
       {children}
     </div>
-  )
+  );
 }
 
 export default function Solucoes() {
-  const { t } = useTranslation("solutions")
-  const { t: tc } = useTranslation("common")
+  const { t } = useTranslation("solutions");
+  const { t: tc } = useTranslation("common");
 
   const softwareCards = [
     //{ name: 'Eticadata', cat: 'ERP', path: '/solucoes/softwares/eticadata' },
@@ -58,7 +58,7 @@ export default function Solucoes() {
       cat: tc("mega.sistema_ponto_desc"),
       path: "/solucoes/sistema-ponto",
     },
-  ]
+  ];
 
   const paymentCards = [
     {
@@ -72,7 +72,7 @@ export default function Solucoes() {
       desc: tc("mega.entrega_desc"),
       path: "/solucoes/pagamentos/entrega",
     },
-  ]
+  ];
 
   return (
     <div>
@@ -83,8 +83,7 @@ export default function Solucoes() {
           padding: "160px 0 100px",
           position: "relative",
           overflow: "hidden",
-        }}
-      >
+        }}>
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
           {Array.from({ length: 5 }).map((_, row) =>
             Array.from({ length: 8 }).map((_, col) => (
@@ -109,24 +108,21 @@ export default function Solucoes() {
             margin: "0 auto",
             padding: "0 32px",
             position: "relative",
-          }}
-        >
+          }}>
           <div
             style={{
               display: "flex",
               alignItems: "center",
               gap: "8px",
               marginBottom: "48px",
-            }}
-          >
+            }}>
             <Link
               to="/"
               style={{
                 fontSize: "12px",
                 color: "rgba(255,255,255,0.5)",
                 textDecoration: "none",
-              }}
-            >
+              }}>
               {tc("breadcrumb.home")}
             </Link>
             <span style={{ color: "rgba(255,255,255,0.3)", fontSize: "12px" }}>
@@ -150,8 +146,7 @@ export default function Solucoes() {
                 color: "rgba(255,255,255,0.7)",
                 textTransform: "uppercase",
                 marginBottom: "24px",
-              }}
-            >
+              }}>
               {t("hub.badge")}
             </div>
             <h1
@@ -162,8 +157,7 @@ export default function Solucoes() {
                 lineHeight: 1.08,
                 color: "#FFFFFF",
                 marginBottom: "24px",
-              }}
-            >
+              }}>
               {t("hub.title")}
               <br />
               <span style={{ color: "rgba(255,255,255,0.5)", fontWeight: 300 }}>
@@ -175,8 +169,7 @@ export default function Solucoes() {
                 fontSize: "17px",
                 lineHeight: 1.7,
                 color: "rgba(255,255,255,0.65)",
-              }}
-            >
+              }}>
               {t("hub.desc")}
             </p>
           </div>
@@ -186,18 +179,15 @@ export default function Solucoes() {
       {/* SOFTWARE */}
       <section style={{ background: "#FFFFFF", padding: "100px 0" }}>
         <div
-          style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}
-        >
+          style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}>
           <FadeIn>
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr 1.5fr",
+                gridTemplateColumns: "1fr",
                 gap: "80px",
                 alignItems: "center",
-                marginBottom: "64px",
-              }}
-            >
+              }}>
               <div>
                 <div
                   style={{
@@ -211,8 +201,7 @@ export default function Solucoes() {
                     letterSpacing: "1.5px",
                     textTransform: "uppercase",
                     marginBottom: "16px",
-                  }}
-                >
+                  }}>
                   {t("hub.cat01")}
                 </div>
                 <h2
@@ -223,8 +212,7 @@ export default function Solucoes() {
                     lineHeight: 1.1,
                     color: "#20252B",
                     marginBottom: "16px",
-                  }}
-                >
+                  }}>
                   {tc("mega.software")}
                 </h2>
                 <p
@@ -233,10 +221,10 @@ export default function Solucoes() {
                     lineHeight: 1.75,
                     color: "#66717D",
                     marginBottom: "24px",
-                  }}
-                >
+                  }}>
                   {t("hub.softwareDesc")}
                 </p>
+                {/*
                 <Link
                   to="/solucoes/softwares"
                   style={{
@@ -258,7 +246,9 @@ export default function Solucoes() {
                 >
                   {t("hub.viewSoftware")}
                 </Link>
+                */}
               </div>
+              {/*
               <div
                 style={{
                   display: "grid",
@@ -325,6 +315,7 @@ export default function Solucoes() {
                   </Link>
                 ))}
               </div>
+              */}
             </div>
           </FadeIn>
         </div>
@@ -333,17 +324,16 @@ export default function Solucoes() {
       {/* PAYMENTS */}
       <section style={{ background: "#F5F7F9", padding: "100px 0" }}>
         <div
-          style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}
-        >
+          style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}>
           <FadeIn>
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "1.5fr 1fr",
+                gridTemplateColumns: "1fr",
                 gap: "80px",
                 alignItems: "center",
-              }}
-            >
+              }}>
+              {/*
               <div
                 style={{
                   display: "grid",
@@ -405,7 +395,8 @@ export default function Solucoes() {
                   </Link>
                 ))}
               </div>
-              <div>
+              */}
+              <div style={{ maxWidth: "760px" }}>
                 <div
                   style={{
                     display: "inline-block",
@@ -418,8 +409,7 @@ export default function Solucoes() {
                     letterSpacing: "1.5px",
                     textTransform: "uppercase",
                     marginBottom: "16px",
-                  }}
-                >
+                  }}>
                   {t("hub.cat02")}
                 </div>
                 <h2
@@ -430,8 +420,7 @@ export default function Solucoes() {
                     lineHeight: 1.1,
                     color: "#20252B",
                     marginBottom: "16px",
-                  }}
-                >
+                  }}>
                   {tc("mega.payments")}
                 </h2>
                 <p
@@ -440,10 +429,10 @@ export default function Solucoes() {
                     lineHeight: 1.75,
                     color: "#66717D",
                     marginBottom: "24px",
-                  }}
-                >
+                  }}>
                   {t("hub.paymentsDesc")}
                 </p>
+                {/*
                 <Link
                   to="/solucoes/pagamentos"
                   style={{
@@ -465,6 +454,7 @@ export default function Solucoes() {
                 >
                   {t("hub.viewPayments")}
                 </Link>
+                */}
               </div>
             </div>
           </FadeIn>
@@ -478,8 +468,7 @@ export default function Solucoes() {
           padding: "100px 0",
           position: "relative",
           overflow: "hidden",
-        }}
-      >
+        }}>
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
           <div
             style={{
@@ -499,18 +488,16 @@ export default function Solucoes() {
             margin: "0 auto",
             padding: "0 32px",
             position: "relative",
-          }}
-        >
+          }}>
           <FadeIn>
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr 1fr",
+                gridTemplateColumns: "1fr",
                 gap: "80px",
                 alignItems: "center",
-              }}
-            >
-              <div>
+              }}>
+              <div style={{ maxWidth: "760px" }}>
                 <div
                   style={{
                     display: "inline-block",
@@ -524,8 +511,7 @@ export default function Solucoes() {
                     letterSpacing: "1.5px",
                     textTransform: "uppercase",
                     marginBottom: "16px",
-                  }}
-                >
+                  }}>
                   {t("hub.cat03")}
                 </div>
                 <h2
@@ -536,8 +522,7 @@ export default function Solucoes() {
                     lineHeight: 1.1,
                     color: "#FFFFFF",
                     marginBottom: "16px",
-                  }}
-                >
+                  }}>
                   {tc("mega.robotics")}
                 </h2>
                 <p
@@ -546,10 +531,10 @@ export default function Solucoes() {
                     lineHeight: 1.75,
                     color: "rgba(255,255,255,0.65)",
                     marginBottom: "24px",
-                  }}
-                >
+                  }}>
                   {t("hub.roboticsDesc")}
                 </p>
+                {/*
                 <Link
                   to="/solucoes/robotica"
                   style={{
@@ -576,7 +561,9 @@ export default function Solucoes() {
                 >
                   {t("hub.viewRobotics")}
                 </Link>
+              */}
               </div>
+              {/*
               <div
                 style={{
                   borderRadius: "20px",
@@ -595,75 +582,54 @@ export default function Solucoes() {
                   }}
                 />
               </div>
+              */}
             </div>
           </FadeIn>
         </div>
       </section>
 
-      <section style={{ background: "#FFFFFF", padding: "80px 0" }}>
+      <section style={{ background: "#FFFFFF", padding: "100px 0" }}>
         <div
-          style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}
-        >
+          style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}>
           <FadeIn>
-            <Link
-              to={"/solucoes/ciberseguranca-infraestrutura"}
-              style={{ textDecoration: "none" }}
-            >
+            <div style={{ maxWidth: "760px" }}>
               <div
                 style={{
-                  padding: "24px",
-                  borderRadius: "14px",
-                  background: "#F5F7F9",
-                  border: "1px solid #E2E8F0",
-                  transition: "all 0.25s",
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLDivElement
-                  el.style.background = "#EEF6FF"
-                  el.style.borderColor = "#005FA8"
-                  el.style.transform = "translateY(-2px)"
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLDivElement
-                  el.style.background = "#F5F7F9"
-                  el.style.borderColor = "#E2E8F0"
-                  el.style.transform = "translateY(0)"
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: "10px",
-                    fontWeight: 700,
-                    letterSpacing: "1px",
-                    color: "#66717D",
-                    textTransform: "uppercase",
-                    marginBottom: "6px",
-                  }}
-                >
-                  {tc("mega.cybersecurityInfrastructureDesc")}
-                </div>
-                <div
-                  style={{
-                    fontSize: "20px",
-                    fontWeight: 800,
-                    color: "#20252B",
-                    letterSpacing: "-0.5px",
-                  }}
-                >
-                  {tc("mega.cybersecurityInfrastructure")}
-                </div>
-                <div
-                  style={{
-                    fontSize: "13px",
-                    color: "#005FA8",
-                    marginTop: "8px",
-                    fontWeight: 600,
-                  }}
-                >
-                  {tc("cta.learnMore")} →
-                </div>
+                  display: "inline-block",
+                  padding: "5px 12px",
+                  borderRadius: "6px",
+                  background: "#EEF6FF",
+                  color: "#005FA8",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  letterSpacing: "1.5px",
+                  textTransform: "uppercase",
+                  marginBottom: "16px",
+                }}>
+                {t("hub.cat04")}
               </div>
-            </Link>
+              <h2
+                style={{
+                  fontSize: "clamp(28px, 3vw, 44px)",
+                  fontWeight: 800,
+                  letterSpacing: "-1px",
+                  lineHeight: 1.1,
+                  color: "#20252B",
+                  marginBottom: "16px",
+                }}>
+                {tc("mega.cybersecurityInfrastructure")}
+              </h2>
+              <p
+                style={{
+                  maxWidth: "720px",
+                  fontSize: "16px",
+                  lineHeight: 1.75,
+                  color: "#66717D",
+                  marginBottom: "28px",
+                }}>
+                {tc("mega.cybersecurityInfrastructureDesc")}
+              </p>
+            </div>
           </FadeIn>
         </div>
       </section>
@@ -676,8 +642,7 @@ export default function Solucoes() {
             margin: "0 auto",
             padding: "0 32px",
             textAlign: "center",
-          }}
-        >
+          }}>
           <FadeIn>
             <h2
               style={{
@@ -686,48 +651,54 @@ export default function Solucoes() {
                 letterSpacing: "-1px",
                 color: "#20252B",
                 marginBottom: "16px",
-              }}
-            >
+                textAlign: "center",
+              }}>
               {t("hub.noSolution")}
             </h2>
             <p
               style={{
                 fontSize: "16px",
+                display: "flex",
                 color: "#66717D",
                 marginBottom: "36px",
-              }}
-            >
+                textAlign: "center",
+                justifyContent: "center",
+                alignItems: "center",
+              }}>
               {t("hub.noSolutionDesc")}
             </p>
-            <Link
-              to="/contactos"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "14px 32px",
-                background: "#C00000",
-                color: "#FFFFFF",
-                borderRadius: "10px",
-                textDecoration: "none",
-                fontSize: "15px",
-                fontWeight: 700,
-                transition: "all 0.2s",
-              }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLAnchorElement).style.background =
-                  "#A00000")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLAnchorElement).style.background =
-                  "#C00000")
-              }
-            >
-              {tc("cta.talkSpecialist")}
-            </Link>
+            <div>
+              <SolutionLeadModal
+                type="serviceQuote"
+                source="services"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  marginTop: "36px",
+                  justifyContent: "center",
+                  gap: "8px",
+                  padding: "14px 28px",
+                  border: "none",
+                  borderRadius: "10px",
+                  background: "#C00000",
+                  color: "#FFFFFF",
+                  fontSize: "15px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  transition: "background 0.2s",
+                }}
+                onMouseEnter={(event) => {
+                  event.currentTarget.style.background = "#A00000";
+                }}
+                onMouseLeave={(event) => {
+                  event.currentTarget.style.background = "#C00000";
+                }}>
+                {t("leadForms:serviceQuote.talkToUs")}
+              </SolutionLeadModal>
+            </div>
           </FadeIn>
         </div>
       </section>
     </div>
-  )
+  );
 }

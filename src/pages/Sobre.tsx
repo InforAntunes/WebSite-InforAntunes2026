@@ -396,7 +396,8 @@ export default function Sobre() {
         </div>
       </section>
 
-      {/* TIMELINE */}
+      {/*
+      Percurso cronológico da empresa — preservado para futura reativação.
       <section style={{ background: "#FFFFFF", padding: "120px 0" }}>
         <div
           style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}
@@ -574,6 +575,7 @@ export default function Sobre() {
           </div>
         </div>
       </section>
+      */}
 
       {/* RECOGNITIONS */}
       <section style={{ background: "#073B63", padding: "100px 0" }}>

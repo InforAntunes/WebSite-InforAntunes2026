@@ -1,59 +1,60 @@
-import { useState, useEffect, useRef } from "react"
-import { Link, useLocation } from "react-router-dom"
-import { useTranslation } from "react-i18next"
-import { LANGUAGES, setLanguage } from "../i18n"
-import icon from "../../src/public/photos/icon.png"
+import { useState, useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { LANGUAGES, setLanguage } from "../i18n";
+import iconWhite from "../../src/public/photos/iconWhite.png";
+import iconBlue from "../../src/public/photos/iconBlue.png";
 
 export default function Header() {
-  const { t, i18n } = useTranslation("common")
-  const [scrolled, setScrolled] = useState(false)
-  const [megaOpen, setMegaOpen] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [mobileSolOpen, setMobileSolOpen] = useState(false)
-  const [langOpen, setLangOpen] = useState(false)
-  const location = useLocation()
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const langRef = useRef<HTMLDivElement>(null)
+  const { t, i18n } = useTranslation("common");
+  const [scrolled, setScrolled] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSolOpen, setMobileSolOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const location = useLocation();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
-    setMobileOpen(false)
-    setMegaOpen(false)
-    setLangOpen(false)
-  }, [location.pathname])
+    setMobileOpen(false);
+    setMegaOpen(false);
+    setLangOpen(false);
+  }, [location.pathname]);
 
   // Close lang dropdown on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (langRef.current && !langRef.current.contains(e.target as Node))
-        setLangOpen(false)
-    }
-    document.addEventListener("mousedown", handler)
-    return () => document.removeEventListener("mousedown", handler)
-  }, [])
+        setLangOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
 
   const handleMegaEnter = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current)
-    setMegaOpen(true)
-  }
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setMegaOpen(true);
+  };
   const handleMegaLeave = () => {
-    timeoutRef.current = setTimeout(() => setMegaOpen(false), 120)
-  }
+    timeoutRef.current = setTimeout(() => setMegaOpen(false), 120);
+  };
 
   const currentLang =
-    LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0]
-  const isScrolledOrMobile = scrolled || mobileOpen
+    LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0];
+  const isScrolledOrMobile = scrolled || mobileOpen;
 
-  const textColor = isScrolledOrMobile ? "#20252B" : "#FFFFFF"
-  const titleColor = isScrolledOrMobile ? "#005FA8" : "#FFFFFF"
-  const activeTextColor = isScrolledOrMobile ? "#005FA8" : "#FFFFFF"
+  const textColor = isScrolledOrMobile ? "#20252B" : "#FFFFFF";
+  const activeTextColor = isScrolledOrMobile ? "#005FA8" : "#FFFFFF";
 
   const solutions = {
+    /*
     software: {
       label: t("mega.software"),
       items: [
@@ -74,6 +75,7 @@ export default function Header() {
         },
       ],
     },
+    */
     pagamentos: {
       label: t("mega.payments"),
       items: [
@@ -125,7 +127,7 @@ export default function Header() {
         },
       ],
     },
-  }
+  };
 
   return (
     <>
@@ -142,20 +144,17 @@ export default function Header() {
           boxShadow: isScrolledOrMobile
             ? "0 1px 24px rgba(0,0,0,0.06)"
             : "none",
-        }}
-      >
+        }}>
         <div
           className="ia-header-container"
-          style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}
-        >
+          style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}>
           <div
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
               height: "72px",
-            }}
-          >
+            }}>
             {/* Logo */}
             <Link
               to="/"
@@ -165,51 +164,31 @@ export default function Header() {
                 alignItems: "center",
                 gap: "10px",
                 textDecoration: "none",
-              }}
-            >
-              <div
+              }}>
+              <img
+                src={isScrolledOrMobile ? iconBlue : iconWhite}
+                alt="Logo InforAntunes"
                 style={{
-                  width: "36px",
-                  height: "36px",
-                  /* background: "#005FA8", */
-                  background: "#F6F9FC",
-                  borderRadius: "8px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
+                  width: "min(220px, 42vw)",
+                  height: "auto",
+                  display: "block",
                 }}
-              >
-                <img
-                  src={icon}
-                  alt="InforAntunes Logo"
-                  style={{ width: "1.8rem", height: "1.8rem" }}
-                />
-              </div>
-              <span
-                style={{
-                  fontWeight: 800,
-                  fontSize: "18px",
-                  letterSpacing: "-0.5px",
-                  color: titleColor,
-                }}
-              >
-                Infor<span style={{ color: "#C00000" }}>Antunes</span>
-              </span>
+              />
             </Link>
 
             {/* Desktop Nav */}
             <nav
               aria-label="Navegação principal"
               style={{ display: "flex", alignItems: "center", gap: "4px" }}
-              className="ia-hidden-mobile"
-            >
-              {([
-                { key: "home", path: "/" },
-                { key: "about", path: "/sobre" },
-                { key: "services", path: "/servicos" },
-                { key: "contact", path: "/contactos" },
-              ] as const).map((link) => (
+              className="ia-hidden-mobile">
+              {(
+                [
+                  { key: "home", path: "/" },
+                  { key: "about", path: "/sobre" },
+                  { key: "services", path: "/servicos" },
+                  { key: "contact", path: "/contactos" },
+                ] as const
+              ).map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -230,8 +209,7 @@ export default function Header() {
                         : "transparent",
                     opacity:
                       location.pathname === link.path ? 1 : scrolled ? 1 : 0.9,
-                  }}
-                >
+                  }}>
                   {t(`nav.${link.key}`)}
                 </Link>
               ))}
@@ -240,8 +218,7 @@ export default function Header() {
               <div
                 style={{ position: "relative" }}
                 onMouseEnter={handleMegaEnter}
-                onMouseLeave={handleMegaLeave}
-              >
+                onMouseLeave={handleMegaLeave}>
                 <button
                   style={{
                     display: "flex",
@@ -261,8 +238,7 @@ export default function Header() {
                     transition: "all 0.2s",
                   }}
                   aria-expanded={megaOpen}
-                  aria-haspopup="true"
-                >
+                  aria-haspopup="true">
                   {t("nav.solutions")}
                   <svg
                     width="12"
@@ -273,8 +249,7 @@ export default function Header() {
                     style={{
                       transform: megaOpen ? "rotate(180deg)" : "none",
                       transition: "transform 0.2s",
-                    }}
-                  >
+                    }}>
                     <path
                       d="M2 4l4 4 4-4"
                       stroke="currentColor"
@@ -305,8 +280,7 @@ export default function Header() {
                       animation: "ia-fadeInDown 0.18s ease",
                     }}
                     onMouseEnter={handleMegaEnter}
-                    onMouseLeave={handleMegaLeave}
-                  >
+                    onMouseLeave={handleMegaLeave}>
                     {Object.entries(solutions).map(([key, section]) => (
                       <div key={key}>
                         <div
@@ -317,8 +291,7 @@ export default function Header() {
                             color: "#66717D",
                             textTransform: "uppercase",
                             marginBottom: "12px",
-                          }}
-                        >
+                          }}>
                           {section.label}
                         </div>
                         <div
@@ -326,15 +299,13 @@ export default function Header() {
                             display: "flex",
                             flexDirection: "column",
                             gap: "4px",
-                          }}
-                        >
+                          }}>
                           {section.items.map((item) => (
                             <Link
                               key={item.path}
                               to={item.path}
                               role="menuitem"
-                              style={{ textDecoration: "none" }}
-                            >
+                              style={{ textDecoration: "none" }}>
                               <div
                                 style={{
                                   padding: "8px 10px",
@@ -342,21 +313,21 @@ export default function Header() {
                                   transition: "background 0.15s",
                                 }}
                                 onMouseEnter={(e) =>
-                                  ((e.currentTarget as HTMLDivElement).style.background =
-                                    "#F5F7F9")
+                                  ((
+                                    e.currentTarget as HTMLDivElement
+                                  ).style.background = "#F5F7F9")
                                 }
                                 onMouseLeave={(e) =>
-                                  ((e.currentTarget as HTMLDivElement).style.background =
-                                    "transparent")
-                                }
-                              >
+                                  ((
+                                    e.currentTarget as HTMLDivElement
+                                  ).style.background = "transparent")
+                                }>
                                 <div
                                   style={{
                                     fontSize: "13px",
                                     fontWeight: 600,
                                     color: "#20252B",
-                                  }}
-                                >
+                                  }}>
                                   {item.name}
                                 </div>
                                 <div
@@ -364,8 +335,7 @@ export default function Header() {
                                     fontSize: "11px",
                                     color: "#66717D",
                                     marginTop: "1px",
-                                  }}
-                                >
+                                  }}>
                                   {item.desc}
                                 </div>
                               </div>
@@ -380,13 +350,14 @@ export default function Header() {
             </nav>
 
             {/* Right: Lang switcher + CTA + mobile hamburger */}
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <div
+              className="ia-header-actions"
+              style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               {/* Language switcher */}
               <div
                 ref={langRef}
                 style={{ position: "relative" }}
-                className="ia-hidden-mobile"
-              >
+                className="ia-hidden-mobile">
                 <button
                   onClick={() => setLangOpen((o) => !o)}
                   aria-expanded={langOpen}
@@ -409,14 +380,13 @@ export default function Header() {
                     transition: "all 0.2s",
                   }}
                   onMouseEnter={(e) => {
-                    ;(e.currentTarget as HTMLButtonElement).style.background =
-                      scrolled ? "#F5F7F9" : "rgba(255,255,255,0.1)"
+                    (e.currentTarget as HTMLButtonElement).style.background =
+                      scrolled ? "#F5F7F9" : "rgba(255,255,255,0.1)";
                   }}
                   onMouseLeave={(e) => {
-                    ;(e.currentTarget as HTMLButtonElement).style.background =
-                      "transparent"
-                  }}
-                >
+                    (e.currentTarget as HTMLButtonElement).style.background =
+                      "transparent";
+                  }}>
                   <span style={{ fontSize: "14px" }}>{currentLang.flag}</span>
                   {currentLang.short}
                   <svg
@@ -428,8 +398,7 @@ export default function Header() {
                     style={{
                       transform: langOpen ? "rotate(180deg)" : "none",
                       transition: "transform 0.2s",
-                    }}
-                  >
+                    }}>
                     <path
                       d="M1.5 3.5l3.5 3.5 3.5-3.5"
                       stroke="currentColor"
@@ -453,14 +422,13 @@ export default function Header() {
                       border: "1px solid #E2E8F0",
                       minWidth: "150px",
                       animation: "ia-fadeInDown 0.15s ease",
-                    }}
-                  >
+                    }}>
                     {LANGUAGES.map((lang) => (
                       <button
                         key={lang.code}
                         onClick={() => {
-                          setLanguage(lang.code)
-                          setLangOpen(false)
+                          setLanguage(lang.code);
+                          setLangOpen(false);
                         }}
                         style={{
                           display: "flex",
@@ -484,27 +452,26 @@ export default function Header() {
                         }}
                         onMouseEnter={(e) => {
                           if (i18n.language !== lang.code)
-                            (e.currentTarget as HTMLButtonElement).style.background =
-                              "#F5F7F9"
+                            (
+                              e.currentTarget as HTMLButtonElement
+                            ).style.background = "#F5F7F9";
                         }}
                         onMouseLeave={(e) => {
                           if (i18n.language !== lang.code)
-                            (e.currentTarget as HTMLButtonElement).style.background =
-                              "transparent"
-                        }}
-                      >
+                            (
+                              e.currentTarget as HTMLButtonElement
+                            ).style.background = "transparent";
+                        }}>
                         <span style={{ fontSize: "18px" }}>{lang.flag}</span>
                         {lang.label}
                         {i18n.language === lang.code && (
                           <span
-                            style={{ marginLeft: "auto", color: "#005FA8" }}
-                          >
+                            style={{ marginLeft: "auto", color: "#005FA8" }}>
                             <svg
                               width="12"
                               height="12"
                               viewBox="0 0 12 12"
-                              fill="none"
-                            >
+                              fill="none">
                               <path
                                 d="M2 6.5l2.5 2.5L10 3"
                                 stroke="currentColor"
@@ -537,18 +504,17 @@ export default function Header() {
                   display: "inline-block",
                 }}
                 onMouseEnter={(e) => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.background =
-                    "#A00000"
-                  ;(e.currentTarget as HTMLAnchorElement).style.transform =
-                    "translateY(-1px)"
+                  (e.currentTarget as HTMLAnchorElement).style.background =
+                    "#A00000";
+                  (e.currentTarget as HTMLAnchorElement).style.transform =
+                    "translateY(-1px)";
                 }}
                 onMouseLeave={(e) => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.background =
-                    "#C00000"
-                  ;(e.currentTarget as HTMLAnchorElement).style.transform =
-                    "translateY(0)"
-                }}
-              >
+                  (e.currentTarget as HTMLAnchorElement).style.background =
+                    "#C00000";
+                  (e.currentTarget as HTMLAnchorElement).style.transform =
+                    "translateY(0)";
+                }}>
                 {t("nav.suportCta")}
               </Link>
 
@@ -566,15 +532,13 @@ export default function Header() {
                   color: textColor,
                 }}
                 aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-                aria-expanded={mobileOpen}
-              >
+                aria-expanded={mobileOpen}>
                 <svg
                   width="22"
                   height="22"
                   viewBox="0 0 22 22"
                   fill="none"
-                  aria-hidden="true"
-                >
+                  aria-hidden="true">
                   {mobileOpen ? (
                     <>
                       <path
@@ -618,8 +582,7 @@ export default function Header() {
           }}
           role="dialog"
           aria-modal="true"
-          aria-label="Menu de navegação"
-        >
+          aria-label="Menu de navegação">
           <div style={{ padding: "24px 24px 48px" }}>
             {/* Lang switcher mobile */}
             <div
@@ -630,8 +593,7 @@ export default function Header() {
                 marginBottom: "24px",
                 paddingBottom: "24px",
                 borderBottom: "1px solid #EEF1F4",
-              }}
-            >
+              }}>
               {LANGUAGES.map((lang) => (
                 <button
                   key={lang.code}
@@ -651,20 +613,21 @@ export default function Header() {
                     fontSize: "13px",
                     fontWeight: 700,
                     color: i18n.language === lang.code ? "#005FA8" : "#66717D",
-                  }}
-                >
+                  }}>
                   <span style={{ fontSize: "16px" }}>{lang.flag}</span>
                   {lang.short}
                 </button>
               ))}
             </div>
 
-            {([
-              { key: "home", path: "/" },
-              { key: "about", path: "/sobre" },
-              { key: "services", path: "/servicos" },
-              { key: "contact", path: "/contactos" },
-            ] as const).map((link) => (
+            {(
+              [
+                { key: "home", path: "/" },
+                { key: "about", path: "/sobre" },
+                { key: "services", path: "/servicos" },
+                { key: "contact", path: "/contactos" },
+              ] as const
+            ).map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
@@ -676,8 +639,7 @@ export default function Header() {
                   color: "#20252B",
                   textDecoration: "none",
                   borderBottom: "1px solid #EEF1F4",
-                }}
-              >
+                }}>
                 {t(`nav.${link.key}`)}
               </Link>
             ))}
@@ -698,8 +660,7 @@ export default function Header() {
                   border: "none",
                   borderBottom: "1px solid #EEF1F4",
                   cursor: "pointer",
-                }}
-              >
+                }}>
                 {t("nav.solutions")}
                 <svg
                   width="18"
@@ -709,8 +670,7 @@ export default function Header() {
                   style={{
                     transform: mobileSolOpen ? "rotate(180deg)" : "none",
                     transition: "transform 0.2s",
-                  }}
-                >
+                  }}>
                   <path
                     d="M3 6l6 6 6-6"
                     stroke="#66717D"
@@ -732,8 +692,7 @@ export default function Header() {
                           color: "#66717D",
                           textTransform: "uppercase",
                           marginBottom: "8px",
-                        }}
-                      >
+                        }}>
                         {section.label}
                       </div>
                       {section.items.map((item) => (
@@ -747,8 +706,7 @@ export default function Header() {
                             fontWeight: 500,
                             color: "#20252B",
                             textDecoration: "none",
-                          }}
-                        >
+                          }}>
                           {item.name}
                         </Link>
                       ))}
@@ -771,8 +729,7 @@ export default function Header() {
                 fontSize: "16px",
                 fontWeight: 700,
                 textAlign: "center",
-              }}
-            >
+              }}>
               {t("nav.contactCta")}
             </Link>
           </div>
@@ -791,6 +748,13 @@ export default function Header() {
         @media (max-width: 900px) {
           .ia-hidden-mobile { display: none !important; }
           .ia-show-mobile { display: flex !important; }
+          .ia-header-container { padding: 0 24px !important; }
+          .ia-header-actions { gap: 6px !important; }
+          .ia-support-cta {
+            padding: 8px 12px !important;
+            font-size: 12px !important;
+            white-space: nowrap;
+          }
         }
         @media (max-width: 380px) {
           .ia-header-container { padding: 0 16px !important; }
@@ -805,5 +769,5 @@ export default function Header() {
         }
       `}</style>
     </>
-  )
+  );
 }

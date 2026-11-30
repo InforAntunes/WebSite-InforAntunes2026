@@ -165,6 +165,7 @@
       "label": "Número aproximado de puestos / equipos",
       "placeholder": "Opcional"
     },
+    "talkToUs": "Hable con nosotros",
     "submit": "Solicitar presupuesto",
     "successMessage": "Gracias por solicitar un presupuesto. Nuestro equipo analizará sus necesidades y se pondrá en contacto con usted en breve."
   },
@@ -190,7 +191,7 @@
     "description": "Cuéntenos qué necesita su empresa para preparar una evaluación.",
     "solutionLabel": "Ciberseguridad e Infraestructura",
     "submit": "Solicitar evaluación →",
-    "successMessage": "Demostración completada. La solicitud está preparada para una futura integración; no se han enviado datos.",
+    "successMessage": "Gracias por su solicitud. Nuestro equipo analizará sus necesidades y se pondrá en contacto con usted en breve.",
     "equipmentCount": {
       "label": "Número de usuarios/equipos",
       "options": [

@@ -165,6 +165,7 @@
       "label": "Approximate number of workstations / devices",
       "placeholder": "Optional"
     },
+    "talkToUs": "Talk to us",
     "submit": "Request a quote",
     "successMessage": "Thank you for your quote request. Our team will review your needs and contact you shortly."
   },
@@ -190,7 +191,7 @@
     "description": "Tell us what your company needs so we can prepare an assessment.",
     "solutionLabel": "Cybersecurity and Infrastructure",
     "submit": "Request an assessment →",
-    "successMessage": "Demo completed. Your request is ready for future integration; no data was sent.",
+    "successMessage": "Thank you for your request. Our team will review your needs and contact you shortly.",
     "equipmentCount": {
       "label": "Number of users/devices",
       "options": [
