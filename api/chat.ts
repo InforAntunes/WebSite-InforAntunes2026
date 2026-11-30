@@ -2,13 +2,13 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 
 import { z } from "zod"
 
-import enSolutions from "../src/locales/en/solutions.json"
+import enSolutions from "../src/locales/en/solutions.json" with { type: "json" }
 
-import esSolutions from "../src/locales/es/solutions.json"
+import esSolutions from "../src/locales/es/solutions.json" with { type: "json" }
 
-import frSolutions from "../src/locales/fr/solutions.json"
+import frSolutions from "../src/locales/fr/solutions.json" with { type: "json" }
 
-import ptSolutions from "../src/locales/pt/solutions.json"
+import ptSolutions from "../src/locales/pt/solutions.json" with { type: "json" }
 
 const languages = ["pt", "en", "es", "fr"] as const
 
