@@ -929,10 +929,10 @@ export default function Home() {
       <section
         style={{
           background: "#F5F7F9",
-          padding: "120px 0",
+          padding: "20px 0",
           overflow: "hidden",
         }}>
-        <div
+        {/* <div
           style={{ maxWidth: "1320px", margin: "0 auto", padding: "0 32px" }}>
           <FadeIn>
             <div style={{ textAlign: "center", marginBottom: "72px" }}>
@@ -1106,7 +1106,7 @@ export default function Home() {
               </Link>
             </div>
           </FadeIn>
-        </div>
+        </div> */}
       </section>
 
       {/* PAYMENTS */}

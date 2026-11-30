@@ -1,9 +1,4 @@
-import {
-  type FormEvent,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { deliver, SpamTrap } from "../../components/LeadDelivery";
@@ -71,9 +66,7 @@ type SoftwareContactForm = {
   mensagem: string;
 };
 
-type SoftwareContactErrors = Partial<
-  Record<keyof SoftwareContactForm, string>
->;
+type SoftwareContactErrors = Partial<Record<keyof SoftwareContactForm, string>>;
 
 export default function SoftwaresPage() {
   const { t } = useTranslation("solutions");
@@ -86,9 +79,7 @@ export default function SoftwaresPage() {
     telefone: "",
     mensagem: "",
   });
-  const [contactErrors, setContactErrors] = useState<SoftwareContactErrors>(
-    {},
-  );
+  const [contactErrors, setContactErrors] = useState<SoftwareContactErrors>({});
   const [contactStatus, setContactStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -110,10 +101,16 @@ export default function SoftwaresPage() {
     } else if (!NAME_PATTERN.test(contactForm.nome.trim())) {
       errors.nome = tContact("form.errors.nameInvalid");
     }
-    if (!contactForm.email.trim() || !EMAIL_PATTERN.test(contactForm.email.trim())) {
+    if (
+      !contactForm.email.trim() ||
+      !EMAIL_PATTERN.test(contactForm.email.trim())
+    ) {
       errors.email = tContact("form.errors.emailInvalid");
     }
-    if (contactForm.telefone.trim() && !isValidPhone(contactForm.telefone.trim())) {
+    if (
+      contactForm.telefone.trim() &&
+      !isValidPhone(contactForm.telefone.trim())
+    ) {
       errors.telefone = tContact("form.errors.phoneInvalid");
     }
     if (!contactForm.mensagem.trim()) {
@@ -428,7 +425,12 @@ export default function SoftwaresPage() {
                   }}>
                   {tContact("form.success.title")}
                 </h3>
-                <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#66717D" }}>
+                <p
+                  style={{
+                    fontSize: "15px",
+                    lineHeight: 1.6,
+                    color: "#66717D",
+                  }}>
                   {tContact("form.success.desc")}
                 </p>
               </div>
@@ -437,13 +439,10 @@ export default function SoftwaresPage() {
                 onSubmit={handleContactSubmit}
                 noValidate
                 aria-busy={contactStatus === "loading"}>
-                <SpamTrap />
-                <TurnstileCaptcha
-                  onTokenChange={setCaptchaToken}
-                  resetKey={captchaResetKey}
-                />
                 {contactStatus === "error" && (
-                  <p role="alert" style={{ color: "#C00000", marginBottom: "16px" }}>
+                  <p
+                    role="alert"
+                    style={{ color: "#C00000", marginBottom: "16px" }}>
                     {t("leadForms:common.errors.submit")}
                   </p>
                 )}
@@ -626,7 +625,11 @@ export default function SoftwaresPage() {
                     </p>
                   )}
                 </div>
-
+                <SpamTrap />
+                <TurnstileCaptcha
+                  onTokenChange={setCaptchaToken}
+                  resetKey={captchaResetKey}
+                />
                 <button
                   type="submit"
                   disabled={contactStatus === "loading" || !captchaToken}
