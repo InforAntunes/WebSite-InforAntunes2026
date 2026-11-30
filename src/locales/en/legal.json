@@ -4,7 +4,8 @@
     "breadcrumb": "Privacy",
     "p1": "InforAntunes, Lda. respects the privacy of its users and is committed to protecting personal data collected through this website, in compliance with the General Data Protection Regulation (GDPR).",
     "p2": "Personal data collected through the contact form is used exclusively to respond to submitted enquiries and is not shared with third parties without the user's consent.",
-    "p3": "To exercise your rights of access, rectification, erasure or data portability, please contact us at geral@inforantunes.com."
+    "p3": "Messages sent to the virtual assistant are processed by Google through the Gemini API to generate responses. Avoid including personal or confidential information. This processing is also subject to Google's applicable policies.",
+    "p4": "To exercise your rights of access, rectification, erasure or data portability, please contact us at geral@inforantunes.com."
   },
   "terms": {
     "title": "Terms and Conditions",

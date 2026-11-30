@@ -1,4 +1,25 @@
 {
+  "assistant": {
+    "open": "Open virtual assistant",
+    "close": "Close assistant",
+    "title": "Infor Antunes Assistant",
+    "subtitle": "Questions about our solutions?",
+    "welcome": "Hello! I am the Infor Antunes virtual assistant. How can I help?",
+    "suggestions": [
+      "What solutions do you offer?",
+      "How does Pudu robotics work?",
+      "I would like to request a demo"
+    ],
+    "inputLabel": "Your question",
+    "placeholder": "Type your question...",
+    "send": "Send message",
+    "sending": "Preparing an answer...",
+    "error": "I couldn't answer right now. Please try again or contact our team.",
+    "newConversation": "New conversation",
+    "contact": "Contact the team",
+    "disclaimer": "Messages are processed by Google via Gemini. Don't send personal data; answers may be inaccurate.",
+    "privacy": "Privacy"
+  },
   "nav": {
     "home": "Home",
     "about": "About Us",

@@ -1,4 +1,25 @@
 {
+  "assistant": {
+    "open": "Abrir assistente virtual",
+    "close": "Fechar assistente",
+    "title": "Assistente Infor Antunes",
+    "subtitle": "Dúvidas sobre as nossas soluções?",
+    "welcome": "Olá! Sou o assistente virtual da Infor Antunes. Como posso ajudar?",
+    "suggestions": [
+      "Que soluções oferecem?",
+      "Como funciona a robótica Pudu?",
+      "Quero pedir uma demonstração"
+    ],
+    "inputLabel": "A sua pergunta",
+    "placeholder": "Escreva a sua pergunta...",
+    "send": "Enviar mensagem",
+    "sending": "A preparar resposta...",
+    "error": "Não foi possível responder neste momento. Tente novamente ou fale connosco.",
+    "newConversation": "Nova conversa",
+    "contact": "Falar com a equipa",
+    "disclaimer": "As mensagens enviadas são processadas pela Google via Gemini. Não envie dados pessoais; as respostas podem conter imprecisões.",
+    "privacy": "Privacidade"
+  },
   "nav": {
     "home": "Home",
     "about": "Sobre Nós",

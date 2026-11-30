@@ -9,6 +9,7 @@ import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
+import SiteAssistant from "./components/SiteAssistant"
 import Home from "./pages/Home"
 import Sobre from "./pages/Sobre"
 import Solucoes from "./pages/Solucoes"
@@ -253,7 +254,12 @@ export default function App() {
               <LegalPage
                 titleKey="privacy.title"
                 breadcrumbKey="privacy.breadcrumb"
-                paragraphKeys={["privacy.p1", "privacy.p2", "privacy.p3"]}
+                paragraphKeys={[
+                  "privacy.p1",
+                  "privacy.p2",
+                  "privacy.p3",
+                  "privacy.p4",
+                ]}
               />
             </Layout>
           }
@@ -285,6 +291,7 @@ export default function App() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <SiteAssistant />
     </BrowserRouter>
   )
 }

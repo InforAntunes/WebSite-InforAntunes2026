@@ -5,6 +5,7 @@ import path from 'node:path'
 
 import {siteSeo} from './scripts/site-seo'
 import leads from './api/leads'
+import chat from './api/chat'
 import {loadEnv} from 'vite'
 import siteConfiguration from './.figma/make/site.json'
 
@@ -22,7 +23,23 @@ export default defineConfig(({ mode }) => {
     define: {'import.meta.env.VITE_INDEX_PUBLIC':JSON.stringify(process.env.VERCEL_ENV==='production'?'yes':'no')},
     plugins: [
       siteSeo(),
-      {name:'local-leads',configureServer(server){const env=loadEnv(mode,process.cwd(),'');for(const key of ['RESEND_API_KEY','CONTACT_TO_EMAIL','CONTACT_FROM_EMAIL','TURNSTILE_SECRET_KEY'])if(env[key])process.env[key]??=env[key];server.middlewares.use('/api/leads',leads)}},
+      {
+        name: 'local-api',
+        configureServer(server) {
+          const env = loadEnv(mode, process.cwd(), '')
+          for (const key of [
+            'RESEND_API_KEY',
+            'CONTACT_TO_EMAIL',
+            'CONTACT_FROM_EMAIL',
+            'TURNSTILE_SECRET_KEY',
+            'API_GEMINI',
+          ]) {
+            if (env[key]) process.env[key] ??= env[key]
+          }
+          server.middlewares.use('/api/leads', leads)
+          server.middlewares.use('/api/chat', chat)
+        },
+      },
       react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
