@@ -8,6 +8,9 @@ export default function EticadataPage() {
     <ProductPage product={{
       name: 'Eticadata',
       category: t('eticadata.category'),
+      heroTags: t('productPage.heroTags.eticadata', {
+        returnObjects: true,
+      }) as [string, string, string],
       tagline: t('eticadata.tagline'),
       description: t('eticadata.description'),
       heroImage: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=500&fit=crop&auto=format',

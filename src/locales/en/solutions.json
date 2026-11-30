@@ -366,7 +366,18 @@
     "viewOthers": "View other solutions",
     "ctaTitle": "Want to know more about",
     "ctaDesc": "Our team is available for a personalised demonstration.",
-    "forWhom": "Who is"
+    "forWhom": "Who is",
+    "heroTags": {
+      "cashlogy": ["PAYMENTS", "AUTOMATION", "CASH MANAGEMENT"],
+      "compact": ["PAYMENTS", "AUTOMATED CASH", "RETAIL"],
+      "cybersecurityInfrastructure": ["CYBERSECURITY", "INFRASTRUCTURE", "DIGITAL PROTECTION"],
+      "sistemaPonto": ["ATTENDANCE", "TEAM MANAGEMENT", "WEB & MOBILE"],
+      "eticadata": ["ERP", "BUSINESS MANAGEMENT", "COMMERCE & SERVICES"],
+      "winrest": ["POS", "FOOD SERVICE", "TABLE MANAGEMENT"],
+      "xd": ["MANAGEMENT SOFTWARE", "MULTI-SECTOR", "MODULAR MANAGEMENT"],
+      "zonesoft": ["POS", "RESTAURANTS", "BUSINESS MANAGEMENT"]
+    },
+    "applicationCardDescription": "A solution tailored to the needs of {{sector}}."
   },
   "cybersecurityInfrastructure": {
     "name": "Cybersecurity and Infrastructure",

@@ -1,6 +1,5 @@
 import {
   type ButtonHTMLAttributes,
-  type CSSProperties,
   type FormEvent,
   type ReactNode,
   useEffect,
@@ -10,7 +9,7 @@ import {
 import { deliver, SpamTrap } from "./LeadDelivery";
 import TurnstileCaptcha from "./TurnstileCaptcha";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import { Link, type LinkProps } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   EMAIL_PATTERN,
@@ -33,6 +32,27 @@ type FieldValue = string | string[];
 type FormValues = Record<LeadFieldName, FieldValue> & { consent: boolean };
 type FormErrors = Partial<Record<LeadFieldName | "consent" | "form", string>>;
 export type LeadFormStatus = "idle" | "submitting" | "success" | "error";
+export type SolutionCtaVariant = "primary" | "secondary";
+
+function getSolutionCtaClassName(variant: SolutionCtaVariant) {
+  return `solution-cta solution-cta--${variant}`;
+}
+
+type SolutionCtaLinkProps = Omit<LinkProps, "className" | "style"> & {
+  variant?: SolutionCtaVariant;
+};
+
+export function SolutionCtaLink({
+  variant = "primary",
+  ...linkProps
+}: SolutionCtaLinkProps) {
+  return (
+    <Link
+      {...linkProps}
+      className={getSolutionCtaClassName(variant)}
+    />
+  );
+}
 
 export type LeadSubmission = {
   formType: LeadFormType;
@@ -46,12 +66,17 @@ type SolutionLeadModalProps = {
   type: LeadFormType;
   source: LeadSource;
   children: ReactNode;
-  className?: string;
-  style?: CSSProperties;
+  variant?: SolutionCtaVariant;
   onSubmitLead?: (submission: LeadSubmission) => Promise<void> | void;
 } & Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
-  "children" | "className" | "style" | "type" | "onSubmit"
+  | "children"
+  | "className"
+  | "style"
+  | "type"
+  | "onSubmit"
+  | "onMouseEnter"
+  | "onMouseLeave"
 >;
 
 function createEmptyForm(): FormValues {
@@ -78,8 +103,7 @@ export default function SolutionLeadModal({
   type,
   source,
   children,
-  className,
-  style,
+  variant = "primary",
   onSubmitLead,
   ...buttonProps
 }: SolutionLeadModalProps) {
@@ -398,8 +422,7 @@ export default function SolutionLeadModal({
       <button
         ref={triggerRef}
         type="button"
-        className={className}
-        style={style}
+        className={getSolutionCtaClassName(variant)}
         {...buttonProps}
         onClick={open}>
         {children}

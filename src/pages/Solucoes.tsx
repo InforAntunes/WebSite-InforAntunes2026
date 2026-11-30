@@ -667,32 +667,11 @@ export default function Solucoes() {
               }}>
               {t("hub.noSolutionDesc")}
             </p>
-            <div>
+            <div style={{ marginTop: "36px" }}>
               <SolutionLeadModal
                 type="serviceQuote"
                 source="services"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  marginTop: "36px",
-                  justifyContent: "center",
-                  gap: "8px",
-                  padding: "14px 28px",
-                  border: "none",
-                  borderRadius: "10px",
-                  background: "#C00000",
-                  color: "#FFFFFF",
-                  fontSize: "15px",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                  transition: "background 0.2s",
-                }}
-                onMouseEnter={(event) => {
-                  event.currentTarget.style.background = "#A00000";
-                }}
-                onMouseLeave={(event) => {
-                  event.currentTarget.style.background = "#C00000";
-                }}>
+              >
                 {t("leadForms:serviceQuote.talkToUs")}
               </SolutionLeadModal>
             </div>

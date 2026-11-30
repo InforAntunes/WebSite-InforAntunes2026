@@ -323,29 +323,6 @@ export default function PagamentosPage() {
             <SolutionLeadModal
               type="payments"
               source="payments"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "14px 32px",
-                background: "#C00000",
-                border: "none",
-                color: "#FFFFFF",
-                borderRadius: "10px",
-                fontSize: "15px",
-                fontWeight: 700,
-                fontFamily: "inherit",
-                cursor: "pointer",
-                transition: "all 0.2s",
-              }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLButtonElement).style.background =
-                  "#A00000")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLButtonElement).style.background =
-                  "#C00000")
-              }
             >
               {tc("cta.requestDemo")} →
             </SolutionLeadModal>

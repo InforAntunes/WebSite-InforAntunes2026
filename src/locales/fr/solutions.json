@@ -424,7 +424,18 @@
     "viewOthers": "Voir d'autres solutions",
     "ctaTitle": "Vous souhaitez en savoir plus sur",
     "ctaDesc": "Notre équipe est disponible pour une démonstration personnalisée.",
-    "forWhom": "À qui s'adresse"
+    "forWhom": "À qui s'adresse",
+    "heroTags": {
+      "cashlogy": ["PAIEMENTS", "AUTOMATISATION", "GESTION DES ESPÈCES"],
+      "compact": ["PAIEMENTS", "CAISSE AUTOMATIQUE", "COMMERCE"],
+      "cybersecurityInfrastructure": ["CYBERSÉCURITÉ", "INFRASTRUCTURE", "PROTECTION NUMÉRIQUE"],
+      "sistemaPonto": ["PRÉSENCES", "GESTION D'ÉQUIPE", "WEB ET MOBILE"],
+      "eticadata": ["ERP", "GESTION D'ENTREPRISE", "COMMERCE ET SERVICES"],
+      "winrest": ["POS", "RESTAURATION", "GESTION DE SALLE"],
+      "xd": ["LOGICIEL DE GESTION", "MULTI-SECTEUR", "GESTION MODULAIRE"],
+      "zonesoft": ["POS", "RESTAURATION", "GESTION DE RESTAURANT"]
+    },
+    "applicationCardDescription": "Une solution adaptée aux besoins de {{sector}}."
   },
   "cybersecurityInfrastructure": {
     "name": "Cybersécurité et Infrastructure",

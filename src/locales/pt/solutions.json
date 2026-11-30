@@ -366,7 +366,18 @@
     "viewOthers": "Ver outras soluções",
     "ctaTitle": "Quer saber mais sobre",
     "ctaDesc": "A nossa equipa está disponível para uma demonstração personalizada.",
-    "forWhom": "Para quem é o"
+    "forWhom": "Para quem é o",
+    "heroTags": {
+      "cashlogy": ["PAGAMENTOS", "AUTOMAÇÃO", "GESTÃO DE CAIXA"],
+      "compact": ["PAGAMENTOS", "CAIXA AUTOMÁTICA", "COMÉRCIO"],
+      "cybersecurityInfrastructure": ["CIBERSEGURANÇA", "INFRAESTRUTURA", "PROTEÇÃO DIGITAL"],
+      "sistemaPonto": ["ASSIDUIDADE", "GESTÃO DE EQUIPA", "WEB E MOBILE"],
+      "eticadata": ["ERP", "GESTÃO EMPRESARIAL", "COMÉRCIO E SERVIÇOS"],
+      "winrest": ["POS", "RESTAURAÇÃO", "GESTÃO DE SALA"],
+      "xd": ["SOFTWARE DE GESTÃO", "MULTI-ÁREA", "GESTÃO MODULAR"],
+      "zonesoft": ["POS", "RESTAURAÇÃO", "GESTÃO DE RESTAURANTE"]
+    },
+    "applicationCardDescription": "Solução adaptada às necessidades de {{sector}}."
   },
   "cybersecurityInfrastructure": {
     "name": "Cibersegurança e Infraestrutura",

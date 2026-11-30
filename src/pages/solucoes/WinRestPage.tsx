@@ -9,6 +9,9 @@ export default function WinRestPage() {
       product={{
         name: "WinRest",
         category: t("winrest.category"),
+        heroTags: t("productPage.heroTags.winrest", {
+          returnObjects: true,
+        }) as [string, string, string],
         tagline: t("winrest.tagline"),
         description: t("winrest.description"),
         heroImage:

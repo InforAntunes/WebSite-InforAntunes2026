@@ -424,7 +424,18 @@
     "viewOthers": "Ver otras soluciones",
     "ctaTitle": "¿Quiere saber más sobre",
     "ctaDesc": "Nuestro equipo está disponible para una demostración personalizada.",
-    "forWhom": "¿Para quién es"
+    "forWhom": "¿Para quién es",
+    "heroTags": {
+      "cashlogy": ["PAGOS", "AUTOMATIZACIÓN", "GESTIÓN DE EFECTIVO"],
+      "compact": ["PAGOS", "CAJA AUTOMÁTICA", "COMERCIO"],
+      "cybersecurityInfrastructure": ["CIBERSEGURIDAD", "INFRAESTRUCTURA", "PROTECCIÓN DIGITAL"],
+      "sistemaPonto": ["ASISTENCIA", "GESTIÓN DE EQUIPOS", "WEB Y MÓVIL"],
+      "eticadata": ["ERP", "GESTIÓN EMPRESARIAL", "COMERCIO Y SERVICIOS"],
+      "winrest": ["POS", "RESTAURACIÓN", "GESTIÓN DE SALA"],
+      "xd": ["SOFTWARE DE GESTIÓN", "MULTISECTOR", "GESTIÓN MODULAR"],
+      "zonesoft": ["POS", "RESTAURANTES", "GESTIÓN DE NEGOCIO"]
+    },
+    "applicationCardDescription": "Una solución adaptada a las necesidades de {{sector}}."
   },
   "cybersecurityInfrastructure": {
     "name": "Ciberseguridad e Infraestructura",

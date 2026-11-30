@@ -9,6 +9,9 @@ export default function CashlogyPage() {
       product={{
         name: "Cashlogy",
         category: t("cashlogy.category"),
+        heroTags: t("productPage.heroTags.cashlogy", {
+          returnObjects: true,
+        }) as [string, string, string],
         tagline: t("cashlogy.tagline"),
         description: t("cashlogy.description"),
         heroImage:

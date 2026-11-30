@@ -12,6 +12,9 @@ export default function SistemaPontoPage() {
       product={{
         name: "Sistema Ponto",
         category: t("sistemaPonto.category"),
+        heroTags: t("productPage.heroTags.sistemaPonto", {
+          returnObjects: true,
+        }) as [string, string, string],
         tagline: t("sistemaPonto.tagline"),
         description: t("sistemaPonto.description"),
         heroImage: photoRel,

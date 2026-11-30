@@ -8,6 +8,9 @@ export default function CompactPage() {
     <ProductPage product={{
       name: 'Caixa Automática Compact',
       category: t('compact.category'),
+      heroTags: t('productPage.heroTags.compact', {
+        returnObjects: true,
+      }) as [string, string, string],
       tagline: t('compact.tagline'),
       description: t('compact.description'),
       heroImage: 'https://images.unsplash.com/photo-1615775036480-f0cff4e2ff6d?w=800&h=500&fit=crop&auto=format',

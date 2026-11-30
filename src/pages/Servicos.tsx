@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import SolutionLeadModal from "../components/SolutionLeadModal"
+import SolutionLeadModal, {
+  SolutionCtaLink,
+} from "../components/SolutionLeadModal"
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null)
@@ -249,15 +251,14 @@ export default function Servicos() {
                           ))}
                         </ul>
                         {path ? (
-                          <Link to={path} className="service-accordion-cta">
+                          <SolutionCtaLink to={path}>
                             {tc("cta.learnMore")}{" "}
                             <span aria-hidden="true">→</span>
-                          </Link>
+                          </SolutionCtaLink>
                         ) : (
                           <SolutionLeadModal
                             type="serviceQuote"
                             source="services"
-                            className="service-accordion-cta"
                           >
                             {t("infra.cta")}
                           </SolutionLeadModal>
@@ -334,29 +335,6 @@ export default function Servicos() {
                 <SolutionLeadModal
                   type="serviceQuote"
                   source="services"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    padding: "12px 24px",
-                    background: "#073B63",
-                    border: "none",
-                    color: "#FFFFFF",
-                    borderRadius: "10px",
-                    fontFamily: "inherit",
-                    cursor: "pointer",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    transition: "all 0.2s",
-                  }}
-                  onMouseEnter={(e) =>
-                    ((e.currentTarget as HTMLButtonElement).style.background =
-                      "#005FA8")
-                  }
-                  onMouseLeave={(e) =>
-                    ((e.currentTarget as HTMLButtonElement).style.background =
-                      "#073B63")
-                  }
                 >
                   {t("infra.cta")}
                 </SolutionLeadModal>
@@ -417,33 +395,11 @@ export default function Servicos() {
             >
               {t("cta.desc")}
             </p>
-            <Link
+            <SolutionCtaLink
               to="/contactos"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "14px 32px",
-                background: "#C00000",
-                color: "#FFFFFF",
-                borderRadius: "10px",
-                textDecoration: "none",
-                fontSize: "15px",
-                fontWeight: 700,
-                transition: "all 0.2s",
-                boxShadow: "0 4px 16px rgba(192,0,0,0.4)",
-              }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLAnchorElement).style.background =
-                  "#A00000")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLAnchorElement).style.background =
-                  "#C00000")
-              }
             >
               {tc("nav.contactCta")} →
-            </Link>
+            </SolutionCtaLink>
           </FadeIn>
         </div>
       </section>
@@ -453,7 +409,7 @@ export default function Servicos() {
         .service-accordion-item.is-expanded { background: #F5F7F9; border-radius: 12px; }
         .service-accordion-trigger { width: 100%; display: grid; grid-template-columns: 56px minmax(0, 1fr) 20px; align-items: center; gap: 32px; padding: 32px 24px; background: transparent; border: 0; border-radius: 12px; text-align: left; font-family: inherit; cursor: pointer; }
         .service-accordion-trigger:hover { background: #F5F7F9; }
-        .service-accordion-trigger:focus-visible, .service-accordion-cta:focus-visible { outline: 3px solid #005FA8; outline-offset: 4px; }
+        .service-accordion-trigger:focus-visible { outline: 3px solid #005FA8; outline-offset: 4px; }
         .service-accordion-number { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #66717D; }
         .service-accordion-category { display: block; color: #005FA8; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; margin-bottom: 7px; }
         .service-accordion-title { display: block; font-size: 22px; font-weight: 700; color: #20252B; letter-spacing: -0.5px; }
@@ -463,8 +419,6 @@ export default function Servicos() {
         .service-accordion-description { font-size: 15px; line-height: 1.7; color: #66717D; margin: 0 0 20px; max-width: 600px; }
         .service-accordion-highlights { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 22px; }
         .service-accordion-highlights li { padding: 6px 14px; border-radius: 100px; background: #EEF6FF; color: #005FA8; font-size: 13px; font-weight: 600; }
-        .service-accordion-cta { display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; border: 0; border-radius: 9px; background: #005FA8; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background 0.2s; }
-        .service-accordion-cta:hover { background: #073B63; }
         @media (max-width: 600px) {
           .service-accordion-trigger { grid-template-columns: 24px minmax(0, 1fr) 18px; gap: 14px; padding: 24px 12px; }
           .service-accordion-title { font-size: 19px; }

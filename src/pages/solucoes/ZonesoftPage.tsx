@@ -9,6 +9,9 @@ export default function ZonesoftPage() {
       product={{
         name: "Zonesoft",
         category: t("zonesoft.category"),
+        heroTags: t("productPage.heroTags.zonesoft", {
+          returnObjects: true,
+        }) as [string, string, string],
         tagline: t("zonesoft.tagline"),
         description: t("zonesoft.description"),
         heroImage:

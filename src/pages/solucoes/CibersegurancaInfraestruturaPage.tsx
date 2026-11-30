@@ -10,6 +10,9 @@ export default function CibersegurancaInfraestruturaPage() {
       product={{
         name: t("cybersecurityInfrastructure.name"),
         category: t("cybersecurityInfrastructure.category"),
+        heroTags: t("productPage.heroTags.cybersecurityInfrastructure", {
+          returnObjects: true,
+        }) as [string, string, string],
         tagline: t("cybersecurityInfrastructure.tagline"),
         description: t("cybersecurityInfrastructure.description"),
         heroImage:

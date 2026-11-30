@@ -9,6 +9,9 @@ export default function XDPage() {
       product={{
         name: "XD",
         category: t("xd.category"),
+        heroTags: t("productPage.heroTags.xd", {
+          returnObjects: true,
+        }) as [string, string, string],
         tagline: t("xd.tagline"),
         description: t("xd.description"),
         heroImage:
