@@ -144,3 +144,9 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# Vercel serves Git LFS pointer files instead of these website assets.
+public/partilha/*.png -filter -diff -merge -text
+public/partilha/*.webp -filter -diff -merge -text
+src/public/photos/*.png -filter -diff -merge -text
+src/public/photos/*.jpeg -filter -diff -merge -text

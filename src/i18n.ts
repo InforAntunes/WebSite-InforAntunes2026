@@ -37,7 +37,8 @@ import frContact from './locales/fr/contact.json';
 import frLeadForms from './locales/fr/leadForms.json';
 import frLegal from './locales/fr/legal.json';
 
-const savedLang = localStorage.getItem('ia-lang') || 'pt';
+const languagePreferenceKey = 'ia-lang-v2';
+const savedLang = localStorage.getItem(languagePreferenceKey) || 'pt';
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -63,6 +64,6 @@ export const LANGUAGES = [
 ];
 
 export function setLanguage(lang: string) {
-  localStorage.setItem('ia-lang', lang);
+  localStorage.setItem(languagePreferenceKey, lang);
   i18n.changeLanguage(lang);
 }
