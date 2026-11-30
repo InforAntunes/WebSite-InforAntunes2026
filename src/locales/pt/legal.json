@@ -4,7 +4,7 @@
     "breadcrumb": "Privacidade",
     "p1": "A InforAntunes, Lda. respeita a privacidade dos seus utilizadores e compromete-se a proteger os dados pessoais recolhidos através deste website, em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).",
     "p2": "Os dados pessoais recolhidos através do formulário de contacto são utilizados exclusivamente para responder às solicitações enviadas e não são partilhados com terceiros sem o consentimento do utilizador.",
-    "p3": "As mensagens enviadas ao assistente virtual são processadas pela Google através da API Gemini para gerar respostas. Evite incluir dados pessoais ou informações confidenciais. Este tratamento também está sujeito às políticas aplicáveis da Google.",
+    "p3": "As perguntas frequentes respondidas automaticamente pelo site não são enviadas à Google. As restantes mensagens do assistente são enviadas à Google através da API Gemini para gerar respostas; as perguntas frequentes respondidas automaticamente são excluídas do histórico enviado. Evite incluir dados pessoais ou informações confidenciais nas mensagens processadas pela Gemini. Este tratamento também está sujeito às políticas aplicáveis da Google.",
     "p4": "Para exercer os seus direitos de acesso, retificação, eliminação ou portabilidade dos dados, pode contactar-nos através do email geral@inforantunes.com."
   },
   "terms": {

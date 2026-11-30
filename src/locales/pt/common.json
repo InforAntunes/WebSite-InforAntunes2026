@@ -6,9 +6,22 @@
     "subtitle": "Dúvidas sobre as nossas soluções?",
     "welcome": "Olá! Sou o assistente virtual da Infor Antunes. Como posso ajudar?",
     "suggestions": [
+      "Onde ficam?",
+      "Como posso contactar-vos?",
+      "Qual é o vosso horário?",
       "Que soluções oferecem?",
-      "Como funciona a robótica Pudu?"
+      "Como peço um orçamento ou uma demonstração?",
+      "Como acedo ao suporte remoto?"
     ],
+    "faqAnswers": {
+      "location": "A nossa morada é {{address}}.",
+      "contact": "Pode contactar-nos pelo telefone {{phone}} ou pelo e-mail {{email}}.",
+      "hours": "O horário de atendimento não está indicado no site. Para confirmar, contacte a equipa pelo telefone {{phone}} ou pelo e-mail {{email}}.",
+      "solutions": "Disponibilizamos software de gestão, pagamentos automatizados, robótica de serviço, gestão de assiduidade, cibersegurança e infraestrutura para empresas.",
+      "quote": "Para pedir um orçamento ou uma demonstração, contacte-nos pela página Contactos ou envie um pedido de contacto aqui no assistente. Respondemos habitualmente em menos de 24 horas.",
+      "support": "Disponibilizamos apoio técnico remoto e presencial. Para aceder à ferramenta de suporte remoto, selecione «Suporte Remoto» no menu do site. Se ainda não é cliente, contacte-nos primeiro.",
+      "coverage": "A InforAntunes tem sede na Lourinhã e apresenta no site uma abrangência nacional. Para confirmar a disponibilidade para a sua zona ou serviço, fale com a equipa."
+    },
     "inputLabel": "A sua pergunta",
     "placeholder": "Escreva a sua pergunta...",
     "send": "Enviar mensagem",
@@ -48,7 +61,7 @@
       "success": "Obrigado. A nossa equipa entrará em contacto consigo em breve.",
       "back": "Voltar à conversa"
     },
-    "disclaimer": "As mensagens enviadas são processadas pela Google via Gemini. Não envie dados pessoais; as respostas podem conter imprecisões.",
+    "disclaimer": "As perguntas respondidas automaticamente não são enviadas à Google. As restantes são processadas pela Google via Gemini. Não envie dados pessoais; as respostas da IA podem conter imprecisões.",
     "privacy": "Privacidade"
   },
   "nav": {

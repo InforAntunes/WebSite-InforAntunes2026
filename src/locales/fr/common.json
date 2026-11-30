@@ -6,9 +6,22 @@
     "subtitle": "Des questions sur nos solutions ?",
     "welcome": "Bonjour ! Je suis l’assistant virtuel d’Infor Antunes. Comment puis-je vous aider ?",
     "suggestions": [
+      "Où êtes-vous situés ?",
+      "Comment vous contacter ?",
+      "Quels sont vos horaires ?",
       "Quelles solutions proposez-vous ?",
-      "Comment fonctionne la robotique Pudu ?"
+      "Comment demander un devis ou une démonstration ?",
+      "Comment accéder au support à distance ?"
     ],
+    "faqAnswers": {
+      "location": "Notre adresse est {{address}}.",
+      "contact": "Vous pouvez nous joindre par téléphone au {{phone}} ou par e-mail à {{email}}.",
+      "hours": "Les horaires d’ouverture ne sont pas indiqués sur le site. Pour les confirmer, contactez l’équipe par téléphone au {{phone}} ou par e-mail à {{email}}.",
+      "solutions": "Nous proposons des logiciels de gestion, des paiements automatisés, de la robotique de service, la gestion des temps et présences, ainsi que des solutions de cybersécurité et d’infrastructure informatique pour les entreprises.",
+      "quote": "Pour demander un devis ou une démonstration, contactez-nous via la page Contact ou envoyez une demande depuis cet assistant. Nous répondons généralement sous 24 heures.",
+      "support": "Nous proposons une assistance technique à distance et sur site. Pour accéder à l’outil d’assistance à distance, sélectionnez « Assistance à Distance » dans le menu du site. Si vous n’êtes pas encore client, contactez-nous d’abord.",
+      "coverage": "InforAntunes est basée à Lourinhã et indique sur son site intervenir à l’échelle nationale. Contactez l’équipe pour confirmer la disponibilité dans votre région ou pour le service souhaité."
+    },
     "inputLabel": "Votre question",
     "placeholder": "Écrivez votre question...",
     "send": "Envoyer le message",
@@ -48,7 +61,7 @@
       "success": "Merci. Notre équipe vous contactera bientôt.",
       "back": "Retour à la conversation"
     },
-    "disclaimer": "Les messages envoyés sont traités par Google via Gemini. N’envoyez pas de données personnelles ; les réponses peuvent être inexactes.",
+    "disclaimer": "Les questions auxquelles le site répond automatiquement ne sont pas envoyées à Google. Les autres sont traitées par Google via Gemini. N’envoyez pas de données personnelles ; les réponses de l’IA peuvent être inexactes.",
     "privacy": "Confidentialité"
   },
   "nav": {

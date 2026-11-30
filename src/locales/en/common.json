@@ -6,9 +6,22 @@
     "subtitle": "Questions about our solutions?",
     "welcome": "Hello! I am the Infor Antunes virtual assistant. How can I help?",
     "suggestions": [
+      "Where are you located?",
+      "How can I contact you?",
+      "What are your opening hours?",
       "What solutions do you offer?",
-      "How does Pudu robotics work?"
+      "How can I request a quote or demo?",
+      "How do I access remote support?"
     ],
+    "faqAnswers": {
+      "location": "Our address is {{address}}.",
+      "contact": "You can reach us by phone at {{phone}} or by email at {{email}}.",
+      "hours": "Our opening hours are not listed on the website. To confirm them, contact the team by phone at {{phone}} or by email at {{email}}.",
+      "solutions": "We offer business management software, automated payments, service robotics, time and attendance management, cybersecurity and IT infrastructure for businesses.",
+      "quote": "To request a quote or a demo, contact us through the Contact page or submit a contact request here in the assistant. We usually reply within 24 hours.",
+      "support": "We provide remote and on-site technical support. To access the remote support tool, select “Remote Support” in the website menu. If you are not a customer yet, please contact us first.",
+      "coverage": "InforAntunes is based in Lourinhã and states on its website that it serves customers nationwide. Contact the team to confirm availability for your area or service."
+    },
     "inputLabel": "Your question",
     "placeholder": "Type your question...",
     "send": "Send message",
@@ -48,7 +61,7 @@
       "success": "Thank you. Our team will contact you soon.",
       "back": "Back to conversation"
     },
-    "disclaimer": "Messages are processed by Google via Gemini. Don't send personal data; answers may be inaccurate.",
+    "disclaimer": "Questions answered automatically are not sent to Google. Other questions are processed by Google via Gemini. Don't send personal data; AI answers may be inaccurate.",
     "privacy": "Privacy"
   },
   "nav": {

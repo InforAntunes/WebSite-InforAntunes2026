@@ -44,6 +44,8 @@ type ChatMessage = {
   role: "user" | "model"
 
   text: string
+
+  automatic?: boolean
 }
 
 const initialLeadValues: AssistantLeadValues = {
@@ -58,6 +60,78 @@ const initialLeadValues: AssistantLeadValues = {
 const MAX_MESSAGE_LENGTH = 1500
 
 const MAX_HISTORY_MESSAGES = 5
+
+type AutomaticFaq =
+  | "location"
+  | "contact"
+  | "hours"
+  | "solutions"
+  | "quote"
+  | "support"
+  | "coverage"
+
+function getAutomaticFaq(text: string): AutomaticFaq | null {
+  const normalized = text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+
+  if (
+    !/\b(sistema ponto|assiduidade|relogio de ponto|turnos?|presencas?)\b/.test(
+      normalized,
+    ) &&
+    /\b(horario|horarios|horas de atendimento|a que horas|que horas abrem|que horas fecham|quando abrem|quando fecham|estao abertos|estao abertas|opening hours|business hours|what time do you open|what time do you close|horario de apertura|horario de atencion|a que hora abren|a que hora cierran|horaires|heures d ouverture|a quelle heure ouvrez|a quelle heure fermez)\b/.test(
+      normalized,
+    )
+  )
+    return "hours"
+
+  if (
+    /\b(onde fica|onde ficam|onde estao|morada|endereco|localizacao|como chegar|sede|where are you|where is your office|address|location|how do i get there|donde esta|donde estan|direccion|ubicacion|como llegar|ou etes vous|adresse|localisation|comment venir)\b/.test(
+      normalized,
+    )
+  )
+    return "location"
+
+  if (
+    /\b(suporte remoto|assistencia tecnica|suporte tecnico|aceder ao suporte|acesso remoto|remote support|technical support|remote assistance|soporte remoto|asistencia tecnica|assistance a distance|support a distance|support technique|assistance technique)\b/.test(
+      normalized,
+    )
+  )
+    return "support"
+
+  if (
+    /\b(orcamento|cotacao|quanto custa|qual o preco|quais os precos|pedir demonstracao|marcar demonstracao|quote|quotation|pricing|price|how much|request a demo|presupuesto|cotizacion|cuanto cuesta|precio|demostracion|devis|tarif|prix|combien|demonstration)\b/.test(
+      normalized,
+    )
+  )
+    return "quote"
+
+  if (
+    /\b(que solucoes|quais solucoes|o que oferecem|que servicos|quais servicos|o que fazem|what solutions|what services|what do you offer|que soluciones|que servicios|que ofrecen|quelles solutions|quels services|que proposez vous)\b/.test(
+      normalized,
+    )
+  )
+    return "solutions"
+
+  if (
+    /\b(telefone|numero de telefone|email|e mail|contact\w*|como posso ligar|como falar com|phone|telephone|call you|contact details|contact information|correo electronico|telefono|coordonnees|adresse e mail)\b/.test(
+      normalized,
+    )
+  )
+    return "contact"
+
+  if (
+    /\b(fora da lourinha|em todo portugal|todo o pais|todo portugal|area de atendimento|zona de atendimento|trabalham em portugal|across portugal|nationwide|outside lourinha|en toda portugal|en todo el pais|fuera de lourinha|dans tout le portugal|partout au portugal|hors de lourinha)\b/.test(
+      normalized,
+    )
+  )
+    return "coverage"
+
+  return null
+}
 
 function isAssistantSolution(value: string): value is AssistantSolution {
   return assistantSolutions.some((solution) => solution === value)
@@ -176,7 +250,30 @@ export default function SiteAssistant() {
       { role: "user" as const, text: content },
     ]
 
-    const history = nextMessages.slice(-MAX_HISTORY_MESSAGES)
+    const automaticFaq = getAutomaticFaq(content)
+
+    if (automaticFaq) {
+      const answer = t(`assistant.faqAnswers.${automaticFaq}`, {
+        address: t("footer.address"),
+        phone: t("footer.phone"),
+        email: t("footer.email"),
+      })
+
+      setMessages([
+        ...previousMessages,
+        { role: "user", text: content, automatic: true },
+        { role: "model", text: answer, automatic: true },
+      ])
+      setInput("")
+      setError("")
+      inputRef.current?.focus()
+      return
+    }
+
+    const history = nextMessages
+      .filter((message) => !message.automatic)
+      .slice(-MAX_HISTORY_MESSAGES)
+      .map(({ role, text }) => ({ role, text }))
 
     setMessages(nextMessages)
 

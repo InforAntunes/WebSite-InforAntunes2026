@@ -4,7 +4,7 @@
     "breadcrumb": "Confidentialité",
     "p1": "InforAntunes, Lda. respecte la vie privée de ses utilisateurs et s'engage à protéger les données personnelles collectées via ce site web, conformément au Règlement Général sur la Protection des Données (RGPD).",
     "p2": "Les données personnelles collectées via le formulaire de contact sont utilisées exclusivement pour répondre aux demandes soumises et ne sont pas partagées avec des tiers sans le consentement de l'utilisateur.",
-    "p3": "Les messages envoyés à l’assistant virtuel sont traités par Google via l’API Gemini afin de générer des réponses. Évitez d’inclure des données personnelles ou des informations confidentielles. Ce traitement est également soumis aux politiques applicables de Google.",
+    "p3": "Les questions fréquentes auxquelles le site répond automatiquement ne sont pas envoyées à Google. Les autres messages de l’assistant sont envoyés à Google via l’API Gemini pour générer des réponses ; les questions fréquentes traitées automatiquement sont exclues de l’historique transmis. Évitez d’inclure des données personnelles ou confidentielles dans les messages traités par Gemini. Ce traitement est également soumis aux politiques applicables de Google.",
     "p4": "Pour exercer vos droits d'accès, de rectification, de suppression ou de portabilité des données, vous pouvez nous contacter à l'adresse geral@inforantunes.com."
   },
   "terms": {
