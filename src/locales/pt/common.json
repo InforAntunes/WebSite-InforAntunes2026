@@ -28,6 +28,8 @@
     "sending": "A preparar resposta...",
     "error": "Não foi possível responder neste momento. Tente novamente ou fale connosco.",
     "newConversation": "Nova conversa",
+    "showFaqs": "Ver perguntas frequentes",
+    "hideFaqs": "Ocultar perguntas frequentes",
     "contact": "Falar com a equipa",
     "requestContact": "Pedir contacto",
     "lead": {

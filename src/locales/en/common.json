@@ -28,6 +28,8 @@
     "sending": "Preparing an answer...",
     "error": "I couldn't answer right now. Please try again or contact our team.",
     "newConversation": "New conversation",
+    "showFaqs": "View frequently asked questions",
+    "hideFaqs": "Hide frequently asked questions",
     "contact": "Contact the team",
     "requestContact": "Request a call",
     "lead": {

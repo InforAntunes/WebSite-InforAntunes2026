@@ -368,6 +368,36 @@ html {
   background: #eef6fb;
 }
 
+.site-assistant-faq {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-assistant-faq-toggle {
+  padding: 6px 10px;
+  border: 1px solid #c9dbea;
+  border-radius: 999px;
+  background: #fff;
+  color: #005fa8;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.site-assistant-faq-toggle:hover:not(:disabled) {
+  border-color: #7ba9c9;
+  background: #eef6fb;
+}
+
+.site-assistant-faq-toggle:disabled,
+.site-assistant-suggestions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .site-assistant-contact-cta,
 .site-assistant-lead-submit {
   display: block;

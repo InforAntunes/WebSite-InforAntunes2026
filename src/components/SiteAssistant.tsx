@@ -182,6 +182,8 @@ export default function SiteAssistant() {
 
   const [messages, setMessages] = useState<ChatMessage[]>([])
 
+  const [showFaqSuggestions, setShowFaqSuggestions] = useState(false)
+
   const [input, setInput] = useState("")
 
   const [isSending, setIsSending] = useState(false)
@@ -236,12 +238,14 @@ export default function SiteAssistant() {
       top: messagesRef.current.scrollHeight,
       behavior: "smooth",
     })
-  }, [messages, isSending, isOpen])
+  }, [messages, isSending, isOpen, showFaqSuggestions])
 
   async function sendMessage(text: string) {
     const content = text.trim()
 
     if (!content || content.length > MAX_MESSAGE_LENGTH || isSending) return
+
+    setShowFaqSuggestions(false)
 
     const previousMessages = messages
 
@@ -431,6 +435,8 @@ export default function SiteAssistant() {
 
   function startNewConversation() {
     setMessages([])
+
+    setShowFaqSuggestions(false)
 
     setInput("")
 
@@ -775,6 +781,43 @@ export default function SiteAssistant() {
                     {t("assistant.sending")}
                   </span>
                 </div>
+              </div>
+            )}
+            {!isLeadFormOpen && messages.length > 0 && (
+              <div className="site-assistant-faq">
+                <button
+                  type="button"
+                  className="site-assistant-faq-toggle"
+                  aria-expanded={showFaqSuggestions}
+                  aria-controls={
+                    showFaqSuggestions ? "site-assistant-faq-list" : undefined
+                  }
+                  disabled={isSending}
+                  onClick={() =>
+                    setShowFaqSuggestions((isVisible) => !isVisible)
+                  }
+                >
+                  {showFaqSuggestions
+                    ? t("assistant.hideFaqs")
+                    : t("assistant.showFaqs")}
+                </button>
+                {showFaqSuggestions && (
+                  <div
+                    id="site-assistant-faq-list"
+                    className="site-assistant-suggestions"
+                  >
+                    {suggestions.map((suggestion) => (
+                      <button
+                        key={suggestion}
+                        type="button"
+                        disabled={isSending}
+                        onClick={() => void sendMessage(suggestion)}
+                      >
+                        {suggestion}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>

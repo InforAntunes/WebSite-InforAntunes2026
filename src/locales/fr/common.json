@@ -28,6 +28,8 @@
     "sending": "Préparation de la réponse...",
     "error": "Je ne peux pas répondre pour le moment. Réessayez ou contactez notre équipe.",
     "newConversation": "Nouvelle conversation",
+    "showFaqs": "Voir les questions fréquentes",
+    "hideFaqs": "Masquer les questions fréquentes",
     "contact": "Contacter l’équipe",
     "requestContact": "Demander à être contacté",
     "lead": {

@@ -28,6 +28,8 @@
     "sending": "Preparando una respuesta...",
     "error": "No pude responder ahora. Inténtalo de nuevo o contacta con nuestro equipo.",
     "newConversation": "Nueva conversación",
+    "showFaqs": "Ver preguntas frecuentes",
+    "hideFaqs": "Ocultar preguntas frecuentes",
     "contact": "Contactar con el equipo",
     "requestContact": "Solicitar contacto",
     "lead": {
