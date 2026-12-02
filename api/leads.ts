@@ -208,8 +208,8 @@ export default async function leads(
       try {
         await send({
           to: email.data,
-          subject: "Recebemos o seu contacto | Infor Antunes",
-          text: "Obrigado pelo seu contacto. Entraremos em contacto consigo brevemente.\n\nInfor Antunes",
+          subject: "Recebemos o seu contacto | InforAntunes",
+          text: "Obrigado pelo seu contacto. Entraremos em contacto consigo brevemente.\n\nInforAntunes",
         })
       } catch {
         console.warn("Falha na confirmação do pedido já aceite.")

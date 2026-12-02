@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import icon from "../../src/public/photos/icon.png"
+import iconWhite from "../../src/public/photos/iconWhite.png"
 
 export default function Footer() {
   const { t } = useTranslation("common")
@@ -24,41 +24,26 @@ export default function Footer() {
         >
           {/* Brand */}
           <div>
-            <div
+            <Link
+              to="/"
+              aria-label="InforAntunes — Página inicial"
               style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
+                display: "inline-flex",
+                maxWidth: "100%",
                 marginBottom: "20px",
               }}
             >
-              <div
+              <img
+                src={iconWhite}
+                alt=""
                 style={{
-                  width: "36px",
-                  height: "36px",
-                  background: "#F6F9FC",
-                  borderRadius: "8px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  width: "min(220px, 100%)",
+                  maxWidth: "100%",
+                  height: "auto",
+                  display: "block",
                 }}
-              >
-                <img
-                  src={icon}
-                  alt="InforAntunes Logo"
-                  style={{ width: "1.8rem", height: "1.8rem" }}
-                />
-              </div>
-              <span
-                style={{
-                  fontWeight: 800,
-                  fontSize: "18px",
-                  letterSpacing: "-0.5px",
-                }}
-              >
-                Infor<span style={{ color: "#C00000" }}>Antunes</span>
-              </span>
-            </div>
+              />
+            </Link>
             <p
               style={{
                 fontSize: "14px",

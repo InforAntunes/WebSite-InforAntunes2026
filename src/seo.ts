@@ -2,11 +2,11 @@ export const site = "https://webinforantunes.vercel.app"
 export const pages: Record<string, [string, string, string?]> = {
   "/": [
     "Tecnologia para empresas",
-    "Conheça as soluções de software de gestão, pagamentos automáticos, robótica e infraestrutura da Infor Antunes.",
+    "Conheça as soluções de software de gestão, pagamentos automáticos, robótica e infraestrutura da InforAntunes.",
   ],
   "/sobre": [
     "Sobre nós",
-    "Conheça a Infor Antunes e o trabalho da equipa que acompanha as empresas na escolha e implementação de tecnologia.",
+    "Conheça a InforAntunes e o trabalho da equipa que acompanha as empresas na escolha e implementação de tecnologia.",
   ],
   "/solucoes": [
     "Soluções para empresas",
@@ -22,7 +22,7 @@ export const pages: Record<string, [string, string, string?]> = {
   ],
   "/solucoes/softwares/winrest": [
     "WinRest",
-    "Explore o WinRest para gestão da restauração e peça uma demonstração à equipa da Infor Antunes.",
+    "Explore o WinRest para gestão da restauração e peça uma demonstração à equipa da InforAntunes.",
   ],
   "/solucoes/softwares/zonesoft": [
     "ZoneSoft",
@@ -60,23 +60,23 @@ export const pages: Record<string, [string, string, string?]> = {
   ],
   "/servicos": [
     "Serviços de informática",
-    "Consulte os serviços de informática da Infor Antunes e peça um orçamento para a sua empresa.",
+    "Consulte os serviços de informática da InforAntunes e peça um orçamento para a sua empresa.",
   ],
   "/contactos": [
     "Contactos",
-    "Consulte os contactos e a localização da Infor Antunes ou envie uma mensagem diretamente à equipa.",
+    "Consulte os contactos e a localização da InforAntunes ou envie uma mensagem diretamente à equipa.",
   ],
   "/privacidade": [
     "Política de privacidade",
-    "Consulte a informação sobre o tratamento de dados pessoais no website da Infor Antunes.",
+    "Consulte a informação sobre o tratamento de dados pessoais no website da InforAntunes.",
   ],
   "/termos": [
     "Termos de utilização",
-    "Consulte as condições de utilização do website da Infor Antunes.",
+    "Consulte as condições de utilização do website da InforAntunes.",
   ],
   "/cookies": [
     "Política de cookies",
-    "Saiba como são utilizados os cookies no website da Infor Antunes.",
+    "Saiba como são utilizados os cookies no website da InforAntunes.",
   ],
 }
 export function metadata(path: string, production: boolean) {
@@ -88,7 +88,7 @@ export function metadata(path: string, production: boolean) {
     "Página não encontrada",
     "A página solicitada não está disponível.",
   ]
-  const title = `${label} | Infor Antunes`,
+  const title = `${label} | InforAntunes`,
     url = site + key
   return {
     title,
@@ -98,7 +98,7 @@ export function metadata(path: string, production: boolean) {
       robots: page && production ? "index, follow" : "noindex, nofollow",
       "og:type": "website",
       "og:locale": "pt_PT",
-      "og:site_name": "Infor Antunes",
+      "og:site_name": "InforAntunes",
       "og:title": title,
       "og:description": description,
       "og:image": site + image,

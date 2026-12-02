@@ -2,9 +2,9 @@
   "assistant": {
     "open": "Abrir asistente virtual",
     "close": "Cerrar asistente",
-    "title": "Asistente Infor Antunes",
+    "title": "Asistente InforAntunes",
     "subtitle": "¿Dudas sobre nuestras soluciones?",
-    "welcome": "¡Hola! Soy el asistente virtual de Infor Antunes. ¿Cómo puedo ayudarte?",
+    "welcome": "¡Hola! Soy el asistente virtual de InforAntunes. ¿Cómo puedo ayudarte?",
     "suggestions": [
       "¿Dónde están?",
       "¿Cómo puedo contactarles?",
@@ -34,7 +34,7 @@
     "requestContact": "Solicitar contacto",
     "lead": {
       "title": "Pida que nuestro equipo se ponga en contacto",
-      "description": "Introduzca sus datos. La solicitud se enviará a Infor Antunes, no a Gemini.",
+      "description": "Introduzca sus datos. La solicitud se enviará a InforAntunes, no a Gemini.",
       "name": "Nombre",
       "company": "Empresa (opcional)",
       "email": "Correo electrónico",

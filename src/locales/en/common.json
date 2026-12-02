@@ -2,9 +2,9 @@
   "assistant": {
     "open": "Open virtual assistant",
     "close": "Close assistant",
-    "title": "Infor Antunes Assistant",
+    "title": "InforAntunes Assistant",
     "subtitle": "Questions about our solutions?",
-    "welcome": "Hello! I am the Infor Antunes virtual assistant. How can I help?",
+    "welcome": "Hello! I am the InforAntunes virtual assistant. How can I help?",
     "suggestions": [
       "Where are you located?",
       "How can I contact you?",
@@ -34,7 +34,7 @@
     "requestContact": "Request a call",
     "lead": {
       "title": "Ask our team to contact you",
-      "description": "Enter your details. This request goes to Infor Antunes, not Gemini.",
+      "description": "Enter your details. This request goes to InforAntunes, not Gemini.",
       "name": "Name",
       "company": "Company (optional)",
       "email": "Email",
