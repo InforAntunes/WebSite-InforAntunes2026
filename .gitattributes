@@ -138,6 +138,9 @@
 # ---------------------------------------------------------------------------
 *.dwg                filter=lfs diff=lfs merge=lfs -text
 *.dxf                filter=lfs diff=lfs merge=lfs -text
+
+# The email renderer must serve this logo as a regular static file, not an LFS pointer.
+public/logo-email.png -filter -diff -merge -text
 *.step               filter=lfs diff=lfs merge=lfs -text
 *.stp                filter=lfs diff=lfs merge=lfs -text
 *.iges               filter=lfs diff=lfs merge=lfs -text
