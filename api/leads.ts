@@ -240,53 +240,91 @@ export default async function leads(
           value !== "",
       )
       .map(([key, value]) => ({
+        key,
         label: labels[key] ?? key,
         value: Array.isArray(value) ? value.join(", ") : String(value),
       }))
+    const contactFieldKeys = new Set([
+      "nome",
+      "contact",
+      "empresa",
+      "company",
+      "email",
+      "telefone",
+      "phone",
+    ])
+    const contactFields = fields.filter(({ key }) =>
+      contactFieldKeys.has(key),
+    )
+    const requestFields = fields.filter(
+      ({ key }) => !contactFieldKeys.has(key),
+    )
     const receivedAt = new Intl.DateTimeFormat("pt-PT", {
       dateStyle: "short",
       timeStyle: "short",
       timeZone: "Europe/Lisbon",
     }).format(now)
-    const fieldRows = fields
-      .map(({ label, value }) => {
-        const content =
-          label === "E-mail" && email.success
-            ? `<a href="mailto:${escapeHtml(email.data)}" style="color:#005fa8">${escapeHtml(value)}</a>`
-            : escapeHtml(value).replace(/\n/g, "<br>")
+    const renderFieldRows = (
+      items: typeof fields,
+      emptyMessage: string,
+    ): string =>
+      items.length > 0
+        ? items
+            .map(({ key, label, value }) => {
+              const content =
+                key === "email" && email.success
+                  ? `<a href="mailto:${escapeHtml(email.data)}" style="color:#005fa8;text-decoration:none">${escapeHtml(value)}</a>`
+                  : escapeHtml(value).replace(/\n/g, "<br>")
 
-        return `<tr>
-          <th align="left" style="padding:10px 12px;border-bottom:1px solid #e8edf2;color:#526575;font-size:13px;font-weight:600;vertical-align:top">${escapeHtml(label)}</th>
-          <td style="padding:10px 12px;border-bottom:1px solid #e8edf2;color:#243746;font-size:14px;vertical-align:top">${content}</td>
-        </tr>`
-      })
-      .join("")
+              return `<tr>
+                <td width="34%" style="padding:11px 14px;border-bottom:1px solid #edf1f5;color:#637586;font-size:13px;line-height:1.5;vertical-align:top">${escapeHtml(label)}</td>
+                <td style="padding:11px 14px;border-bottom:1px solid #edf1f5;color:#243746;font-size:14px;line-height:1.55;vertical-align:top;word-break:break-word">${content}</td>
+              </tr>`
+            })
+            .join("")
+        : `<tr><td style="padding:12px 14px;color:#637586;font-size:13px">${escapeHtml(emptyMessage)}</td></tr>`
+    const contactRows = renderFieldRows(
+      contactFields,
+      "Sem dados de contacto adicionais.",
+    )
+    const requestRows = renderFieldRows(
+      requestFields,
+      "O formulário não tinha campos adicionais.",
+    )
     const consentStatus = data.consent
       ? "Consentimento prestado"
       : "Não solicitado neste formulário"
     const internalHtml = emailLayout(`
-      <h1 style="margin:0 0 8px;color:#073b63;font-size:22px">Novo pedido recebido</h1>
-      <p style="margin:0 0 22px;color:#526575;font-size:14px;line-height:1.6">A equipa recebeu um novo formulário através do website.</p>
-      <table role="presentation" style="width:100%;border-collapse:collapse;margin-bottom:20px">
-        <tr><th align="left" style="padding:8px 0;color:#526575;font-size:13px">Tipo de pedido</th><td style="padding:8px 0;color:#243746;font-size:14px">${escapeHtml(kind)}</td></tr>
-        <tr><th align="left" style="padding:8px 0;color:#526575;font-size:13px">Solução</th><td style="padding:8px 0;color:#243746;font-size:14px">${escapeHtml(solution)}</td></tr>
-        <tr><th align="left" style="padding:8px 0;color:#526575;font-size:13px">Recebido em</th><td style="padding:8px 0;color:#243746;font-size:14px">${escapeHtml(receivedAt)}</td></tr>
-        <tr><th align="left" style="padding:8px 0;color:#526575;font-size:13px">Página de origem</th><td style="padding:8px 0;color:#243746;font-size:14px"><a href="${siteUrl}${escapeHtml(path)}" style="color:#005fa8">${escapeHtml(path)}</a></td></tr>
+      <div style="padding:22px 24px;background:#073b63;border-radius:10px">
+        <p style="margin:0 0 9px;color:#b9d8ee;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Novo pedido do website</p>
+        <h1 style="margin:0 0 9px;color:#ffffff;font-size:23px;line-height:1.3">${escapeHtml(solution)}</h1>
+        <span style="display:inline-block;padding:6px 10px;background:#ffffff;color:#073b63;border-radius:20px;font-size:12px;font-weight:700">${escapeHtml(kind)}</span>
+      </div>
+      <table role="presentation" style="width:100%;margin:18px 0 24px;border-collapse:collapse">
+        <tr>
+          <td style="padding:0 12px 0 0;color:#637586;font-size:12px;line-height:1.5">RECEBIDO<br><strong style="color:#243746;font-size:13px">${escapeHtml(receivedAt)}</strong></td>
+          <td style="padding:0 0 0 12px;color:#637586;font-size:12px;line-height:1.5">ORIGEM<br><a href="${siteUrl}${escapeHtml(path)}" style="color:#005fa8;font-size:13px;text-decoration:none">${escapeHtml(path)}</a></td>
+        </tr>
       </table>
-      <h2 style="margin:0 0 8px;color:#073b63;font-size:16px">Dados do pedido</h2>
-      <table role="presentation" style="width:100%;border-collapse:collapse">${fieldRows}</table>
-      <p style="margin:18px 0 0;color:#526575;font-size:12px">Privacidade: ${escapeHtml(consentStatus)}</p>
+      <h2 style="margin:0 0 9px;color:#073b63;font-size:16px">Contacto do cliente</h2>
+      <table role="presentation" style="width:100%;border:1px solid #e5ebf0;border-collapse:collapse">${contactRows}</table>
+      <h2 style="margin:24px 0 9px;color:#073b63;font-size:16px">Detalhes do pedido</h2>
+      <table role="presentation" style="width:100%;border:1px solid #e5ebf0;border-collapse:collapse">${requestRows}</table>
+      <p style="margin:18px 0 0;padding:11px 14px;background:#f3f6f9;border-radius:6px;color:#637586;font-size:12px;line-height:1.5">Privacidade: ${escapeHtml(consentStatus)}</p>
     `)
     const internalText = [
-      "NOVO PEDIDO RECEBIDO",
+      "NOVO PEDIDO DO WEBSITE",
       `Tipo de pedido: ${kind}`,
       `Solução: ${solution}`,
       `Recebido em: ${receivedAt}`,
       `Página de origem: ${siteUrl}${path}`,
       `Privacidade: ${consentStatus}`,
       "",
-      "DADOS DO PEDIDO",
-      ...fields.map(({ label, value }) => `${label}: ${value}`),
+      "CONTACTO DO CLIENTE",
+      ...contactFields.map(({ label, value }) => `${label}: ${value}`),
+      "",
+      "DETALHES DO PEDIDO",
+      ...requestFields.map(({ label, value }) => `${label}: ${value}`),
       "",
       "InforAntunes",
     ].join("\n")
