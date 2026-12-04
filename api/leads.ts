@@ -101,6 +101,37 @@ function parseValues(type: string, values: unknown) {
   return z.strictObject(shape).safeParse(values)
 }
 const LIMIT = 32768
+const siteUrl = "https://www.inforantunes.com"
+const logoUrl = `${siteUrl}/logo-email.png`
+
+function escapeHtml(value: unknown): string {
+  return String(value).replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }
+
+    return entities[character]
+  })
+}
+
+function emailLayout(content: string): string {
+  return `<!doctype html>
+<html lang="pt">
+  <body style="margin:0;padding:24px;background:#f3f6f9;font-family:Arial,Helvetica,sans-serif;color:#243746">
+    <div style="max-width:640px;margin:0 auto;padding:32px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px">
+      ${content}
+      <div style="margin-top:28px;padding-top:20px;border-top:1px solid #e2e8f0">
+        <img src="${logoUrl}" alt="InforAntunes" width="220" style="display:block;width:220px;max-width:100%;height:auto">
+      </div>
+    </div>
+  </body>
+</html>`
+}
+
 async function body(req: IncomingMessage & { body?: unknown }) {
   if (req.body !== undefined) {
     const raw =
@@ -183,33 +214,128 @@ export default async function leads(
       })
       if (!result.ok) throw Error("delivery")
     }
-    const subject = `[${kind}] ${solution}`
+    const customerName =
+      typeof data.contact === "string"
+        ? data.contact
+        : typeof data.nome === "string"
+          ? data.nome
+          : ""
+    const companyName =
+      typeof data.company === "string"
+        ? data.company
+        : typeof data.empresa === "string"
+          ? data.empresa
+          : ""
+    const subjectContact = (customerName || companyName)
+      .replace(/[\r\n]+/g, " ")
+      .trim()
+    const subject =
+      `[${kind}] ${solution}${subjectContact ? ` | ${subjectContact}` : ""}`
     const fields = Object.entries(data)
-      .filter(([k, v]) => k !== "consent" && v !== "")
-      .map(([k, v]) => `${labels[k]}: ${Array.isArray(v) ? v.join(", ") : v}`)
+      .filter(
+        ([key, value]) =>
+          key !== "consent" &&
+          value !== undefined &&
+          value !== null &&
+          value !== "",
+      )
+      .map(([key, value]) => ({
+        label: labels[key] ?? key,
+        value: Array.isArray(value) ? value.join(", ") : String(value),
+      }))
+    const receivedAt = new Intl.DateTimeFormat("pt-PT", {
+      dateStyle: "short",
+      timeStyle: "short",
+      timeZone: "Europe/Lisbon",
+    }).format(now)
+    const fieldRows = fields
+      .map(({ label, value }) => {
+        const content =
+          label === "E-mail" && email.success
+            ? `<a href="mailto:${escapeHtml(email.data)}" style="color:#005fa8">${escapeHtml(value)}</a>`
+            : escapeHtml(value).replace(/\n/g, "<br>")
+
+        return `<tr>
+          <th align="left" style="padding:10px 12px;border-bottom:1px solid #e8edf2;color:#526575;font-size:13px;font-weight:600;vertical-align:top">${escapeHtml(label)}</th>
+          <td style="padding:10px 12px;border-bottom:1px solid #e8edf2;color:#243746;font-size:14px;vertical-align:top">${content}</td>
+        </tr>`
+      })
+      .join("")
+    const consentStatus = data.consent
+      ? "Consentimento prestado"
+      : "Não solicitado neste formulário"
+    const internalHtml = emailLayout(`
+      <h1 style="margin:0 0 8px;color:#073b63;font-size:22px">Novo pedido recebido</h1>
+      <p style="margin:0 0 22px;color:#526575;font-size:14px;line-height:1.6">A equipa recebeu um novo formulário através do website.</p>
+      <table role="presentation" style="width:100%;border-collapse:collapse;margin-bottom:20px">
+        <tr><th align="left" style="padding:8px 0;color:#526575;font-size:13px">Tipo de pedido</th><td style="padding:8px 0;color:#243746;font-size:14px">${escapeHtml(kind)}</td></tr>
+        <tr><th align="left" style="padding:8px 0;color:#526575;font-size:13px">Solução</th><td style="padding:8px 0;color:#243746;font-size:14px">${escapeHtml(solution)}</td></tr>
+        <tr><th align="left" style="padding:8px 0;color:#526575;font-size:13px">Recebido em</th><td style="padding:8px 0;color:#243746;font-size:14px">${escapeHtml(receivedAt)}</td></tr>
+        <tr><th align="left" style="padding:8px 0;color:#526575;font-size:13px">Página de origem</th><td style="padding:8px 0;color:#243746;font-size:14px"><a href="${siteUrl}${escapeHtml(path)}" style="color:#005fa8">${escapeHtml(path)}</a></td></tr>
+      </table>
+      <h2 style="margin:0 0 8px;color:#073b63;font-size:16px">Dados do pedido</h2>
+      <table role="presentation" style="width:100%;border-collapse:collapse">${fieldRows}</table>
+      <p style="margin:18px 0 0;color:#526575;font-size:12px">Privacidade: ${escapeHtml(consentStatus)}</p>
+    `)
+    const internalText = [
+      "NOVO PEDIDO RECEBIDO",
+      `Tipo de pedido: ${kind}`,
+      `Solução: ${solution}`,
+      `Recebido em: ${receivedAt}`,
+      `Página de origem: ${siteUrl}${path}`,
+      `Privacidade: ${consentStatus}`,
+      "",
+      "DADOS DO PEDIDO",
+      ...fields.map(({ label, value }) => `${label}: ${value}`),
+      "",
+      "InforAntunes",
+    ].join("\n")
+
     await send({
       to,
       subject,
       ...(email.success ? { reply_to: email.data } : {}),
-      text: [
-        subject,
-        `Página de origem: ${path}`,
-        `Recebido em: ${new Date(now).toISOString()}`,
-        `Privacidade: ${
-          data.consent
-            ? "Consentimento prestado"
-            : "Não solicitado neste formulário"
-        }`,
-        "",
-        ...fields,
-      ].join("\n"),
+      text: internalText,
+      html: internalHtml,
     })
     if (email.success) {
       try {
+        const greeting = customerName ? `Olá, ${customerName},` : "Olá,"
+        const summary = [
+          `<li><strong>Assunto:</strong> ${escapeHtml(kind)}</li>`,
+          `<li><strong>Solução:</strong> ${escapeHtml(solution)}</li>`,
+        ].join("")
         await send({
           to: email.data,
-          subject: "Recebemos o seu contacto | InforAntunes",
-          text: "Obrigado pelo seu contacto. Entraremos em contacto consigo brevemente.\n\nInforAntunes",
+          subject: "Recebemos o seu pedido | InforAntunes",
+          text: [
+            greeting,
+            "",
+            "Obrigado por contactar a InforAntunes. Recebemos o seu pedido e a nossa equipa vai analisá-lo.",
+            "Entraremos em contacto consigo brevemente. Habitualmente respondemos em menos de 24 horas.",
+            "",
+            "Resumo do pedido:",
+            `Assunto: ${kind}`,
+            `Solução: ${solution}`,
+            "",
+            "Se precisar de acrescentar alguma informação, responda a este e-mail ou contacte-nos através de geral@inforantunes.com ou +351 261 416 670.",
+            "",
+            "Com os melhores cumprimentos,",
+            "Equipa InforAntunes",
+            "",
+            "InforAntunes",
+          ].join("\n"),
+          html: emailLayout(`
+            <p style="margin:0 0 18px;font-size:15px;line-height:1.6">${escapeHtml(greeting)}</p>
+            <p style="margin:0 0 14px;font-size:15px;line-height:1.7">Obrigado por contactar a <strong>InforAntunes</strong>. Recebemos o seu pedido e a nossa equipa vai analisá-lo.</p>
+            <p style="margin:0 0 22px;font-size:15px;line-height:1.7">Entraremos em contacto consigo brevemente. Habitualmente respondemos em menos de 24 horas.</p>
+            <div style="padding:18px 20px;background:#f3f6f9;border-radius:8px">
+              <h1 style="margin:0 0 12px;color:#073b63;font-size:17px">Resumo do pedido</h1>
+              <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.8">${summary}</ul>
+            </div>
+            <p style="margin:22px 0 16px;font-size:14px;line-height:1.7">Se precisar de acrescentar alguma informação, responda a este e-mail ou contacte-nos através de <a href="mailto:geral@inforantunes.com" style="color:#005fa8">geral@inforantunes.com</a> ou <a href="tel:+351261416670" style="color:#005fa8">+351 261 416 670</a>.</p>
+            <p style="margin:0;font-size:14px;line-height:1.7">Com os melhores cumprimentos,<br><strong>Equipa InforAntunes</strong></p>
+          `),
         })
       } catch {
         console.warn("Falha na confirmação do pedido já aceite.")
