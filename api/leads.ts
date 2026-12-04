@@ -295,30 +295,35 @@ export default async function leads(
       ? "Consentimento prestado"
       : "Não solicitado neste formulário"
     const internalHtml = emailLayout(`
-      <div style="padding:22px 24px;background:#073b63;border-radius:10px">
-        <p style="margin:0 0 9px;color:#b9d8ee;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Novo pedido do website</p>
-        <h1 style="margin:0 0 9px;color:#ffffff;font-size:23px;line-height:1.3">${escapeHtml(solution)}</h1>
-        <span style="display:inline-block;padding:6px 10px;background:#ffffff;color:#073b63;border-radius:20px;font-size:12px;font-weight:700">${escapeHtml(kind)}</span>
+      <p style="margin:0 0 18px;font-size:15px;line-height:1.6">Olá, equipa InforAntunes,</p>
+      <p style="margin:0 0 22px;font-size:15px;line-height:1.7">Recebemos um novo pedido através do website. Seguem os dados para acompanhamento.</p>
+      <div style="padding:18px 20px;background:#f3f6f9;border-radius:8px">
+        <h1 style="margin:0 0 12px;color:#073b63;font-size:17px">Resumo do pedido</h1>
+        <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.8">
+          <li><strong>Tipo:</strong> ${escapeHtml(kind)}</li>
+          <li><strong>Solução:</strong> ${escapeHtml(solution)}</li>
+          <li><strong>Recebido em:</strong> ${escapeHtml(receivedAt)}</li>
+          <li><strong>Página de origem:</strong> <a href="${siteUrl}${escapeHtml(path)}" style="color:#005fa8">${escapeHtml(path)}</a></li>
+        </ul>
       </div>
-      <table role="presentation" style="width:100%;margin:18px 0 24px;border-collapse:collapse">
-        <tr>
-          <td style="padding:0 12px 0 0;color:#637586;font-size:12px;line-height:1.5">RECEBIDO<br><strong style="color:#243746;font-size:13px">${escapeHtml(receivedAt)}</strong></td>
-          <td style="padding:0 0 0 12px;color:#637586;font-size:12px;line-height:1.5">ORIGEM<br><a href="${siteUrl}${escapeHtml(path)}" style="color:#005fa8;font-size:13px;text-decoration:none">${escapeHtml(path)}</a></td>
-        </tr>
-      </table>
-      <h2 style="margin:0 0 9px;color:#073b63;font-size:16px">Contacto do cliente</h2>
+      <h2 style="margin:24px 0 9px;color:#073b63;font-size:16px">Contacto do cliente</h2>
       <table role="presentation" style="width:100%;border:1px solid #e5ebf0;border-collapse:collapse">${contactRows}</table>
       <h2 style="margin:24px 0 9px;color:#073b63;font-size:16px">Detalhes do pedido</h2>
       <table role="presentation" style="width:100%;border:1px solid #e5ebf0;border-collapse:collapse">${requestRows}</table>
       <p style="margin:18px 0 0;padding:11px 14px;background:#f3f6f9;border-radius:6px;color:#637586;font-size:12px;line-height:1.5">Privacidade: ${escapeHtml(consentStatus)}</p>
+      <p style="margin:22px 0 16px;font-size:14px;line-height:1.7">Para contactar o cliente, responda diretamente a este e-mail. Os contactos da InforAntunes são +351 261 416 670 e +351 962 481 504.</p>
+      <p style="margin:0;font-size:14px;line-height:1.7">Com os melhores cumprimentos,<br><strong>Equipa InforAntunes</strong></p>
     `)
     const internalText = [
-      "NOVO PEDIDO DO WEBSITE",
-      `Tipo de pedido: ${kind}`,
+      "Olá, equipa InforAntunes,",
+      "",
+      "Recebemos um novo pedido através do website. Seguem os dados para acompanhamento.",
+      "",
+      "RESUMO DO PEDIDO",
+      `Tipo: ${kind}`,
       `Solução: ${solution}`,
       `Recebido em: ${receivedAt}`,
       `Página de origem: ${siteUrl}${path}`,
-      `Privacidade: ${consentStatus}`,
       "",
       "CONTACTO DO CLIENTE",
       ...contactFields.map(({ label, value }) => `${label}: ${value}`),
@@ -326,7 +331,13 @@ export default async function leads(
       "DETALHES DO PEDIDO",
       ...requestFields.map(({ label, value }) => `${label}: ${value}`),
       "",
-      "InforAntunes",
+      `Privacidade: ${consentStatus}`,
+      "",
+      "Para contactar o cliente, responda diretamente a este e-mail.",
+      "Contactos da InforAntunes: +351 261 416 670 e +351 962 481 504.",
+      "",
+      "Com os melhores cumprimentos,",
+      "Equipa InforAntunes",
     ].join("\n")
 
     await send({
@@ -356,7 +367,7 @@ export default async function leads(
             `Assunto: ${kind}`,
             `Solução: ${solution}`,
             "",
-            "Se precisar de acrescentar alguma informação, responda a este e-mail ou contacte-nos através de geral@inforantunes.com ou +351 261 416 670.",
+            "Se precisar de acrescentar alguma informação, responda a este e-mail ou contacte-nos através de geral@inforantunes.com, +351 261 416 670 ou +351 962 481 504.",
             "",
             "Com os melhores cumprimentos,",
             "Equipa InforAntunes",
@@ -371,7 +382,7 @@ export default async function leads(
               <h1 style="margin:0 0 12px;color:#073b63;font-size:17px">Resumo do pedido</h1>
               <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.8">${summary}</ul>
             </div>
-            <p style="margin:22px 0 16px;font-size:14px;line-height:1.7">Se precisar de acrescentar alguma informação, responda a este e-mail ou contacte-nos através de <a href="mailto:geral@inforantunes.com" style="color:#005fa8">geral@inforantunes.com</a> ou <a href="tel:+351261416670" style="color:#005fa8">+351 261 416 670</a>.</p>
+            <p style="margin:22px 0 16px;font-size:14px;line-height:1.7">Se precisar de acrescentar alguma informação, responda a este e-mail ou contacte-nos através de <a href="mailto:geral@inforantunes.com" style="color:#005fa8">geral@inforantunes.com</a>, <a href="tel:+351261416670" style="color:#005fa8">+351 261 416 670</a> ou <a href="tel:+351962481504" style="color:#005fa8">+351 962 481 504</a>.</p>
             <p style="margin:0;font-size:14px;line-height:1.7">Com os melhores cumprimentos,<br><strong>Equipa InforAntunes</strong></p>
           `),
         })
